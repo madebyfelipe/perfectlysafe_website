@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Perfeitamente Seguro — SIS 1993</title>
   <meta name="description" content="Parque de dinossauros aberto ao público. Você constrói, compra os bichos e escolhe onde cada caixa cai. O Hélio cuida da papelada.">
-  <meta name="theme-color" content="#008080">
+  <meta name="theme-color" content="#c0c0c0">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Perfeitamente Seguro">
   <meta property="og:description" content="Parque de dinossauros aberto ao público. Você constrói, compra os bichos e escolhe onde cada caixa cai. O Hélio cuida da papelada.">
@@ -20,70 +20,58 @@
 </head>
 <body class="sis">
 
-  <!-- Barra de Menus Windows 3.1 / SIS 1993 -->
+  <!-- Barra de Menus Windows 3.1 -->
   <header class="topbar">
     <nav class="sis-menus" id="main-menus" aria-label="Menu do sistema">
       <details>
         <summary data-i18n-html="menu_park"><u>P</u>arque</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-action="play" data-status-key="st_play"><i></i><span data-i18n="menu_play">Jogar no navegador</span><span>F5</span></button>
-          <button type="button" data-action="itch" data-status-key="st_itch"><i></i><span data-i18n="menu_itch">Abrir no itch.io</span><span></span></button>
-          <button type="button" data-action="crate" data-status-key="st_crate_tool"><i data-check-crate></i><span data-i18n="menu_crate">Soltar caixa no parque</span><span>C</span></button>
-          <button type="button" data-action="clear-dinos" data-status-key="st_clear_dinos"><i></i><span data-i18n="menu_clear_dinos">Recolher dinossauros soltos</span><span></span></button>
+          <button type="button" data-action="play"><i></i><span data-i18n="menu_play">Jogar no navegador</span><span>F5</span></button>
+          <button type="button" data-action="itch"><i></i><span data-i18n="menu_itch">Abrir no itch.io</span><span></span></button>
+          <button type="button" data-action="devlog"><i></i><span data-i18n="menu_devlog">Devlog completo</span><span></span></button>
           <hr>
-          <button type="button" data-action="devlog" data-status-key="st_devlog"><i></i><span data-i18n="menu_devlog">Devlog completo</span><span></span></button>
-          <button type="button" data-action="roadmap" data-status-key="st_roadmap"><i></i><span data-i18n="menu_roadmap">Roadmap no Trello</span><span></span></button>
-          <button type="button" data-action="kofi" data-status-key="st_kofi"><i></i><span data-i18n="menu_kofi">Apoiar no Ko-fi...</span><span></span></button>
+          <button type="button" data-action="roadmap"><i></i><span data-i18n="menu_roadmap">Roadmap no Trello</span><span></span></button>
+          <button type="button" data-action="kofi"><i></i><span data-i18n="menu_kofi">Apoiar no Ko-fi...</span><span></span></button>
         </div>
       </details>
 
       <details>
         <summary data-i18n-html="menu_windows"><u>J</u>anelas</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-wm="cascade" data-status-key="st_cascade"><i></i><span data-i18n="wm_cascade">Cascata</span><span></span></button>
-          <button type="button" data-wm="tile" data-status-key="st_tile"><i></i><span data-i18n="wm_tile">Lado a lado</span><span></span></button>
-          <button type="button" data-wm="restore-all" data-status-key="st_restore_all"><i></i><span data-i18n="wm_restore">Restaurar minimizadas</span><span></span></button>
-          <button type="button" data-wm="close-all" data-status-key="st_close_all"><i></i><span data-i18n="wm_close_all">Fechar todas (ver parque)</span><span></span></button>
+          <button type="button" data-wm="cascade"><i></i><span data-i18n="wm_cascade">Cascata</span><span></span></button>
+          <button type="button" data-wm="tile"><i></i><span data-i18n="wm_tile">Lado a lado</span><span></span></button>
+          <button type="button" data-wm="close-all"><i></i><span data-i18n="wm_close_all">Fechar todas</span><span></span></button>
           <hr>
           <button type="button" data-open-win="win-play"><i data-check-win="win-play"></i><span data-i18n="wt_play">Perfeitamente Seguro</span><span></span></button>
-          <button type="button" data-open-win="win-gallery"><i data-check-win="win-gallery"></i><span data-i18n="wt_gallery">Galeria do parque</span><span></span></button>
-          <button type="button" data-open-win="win-catalog"><i data-check-win="win-catalog"></i><span data-i18n="wt_catalog">Catálogo de espécies</span><span></span></button>
-          <button type="button" data-open-win="win-park"><i data-check-win="win-park"></i><span data-i18n="wt_park">Como funciona o parque</span><span></span></button>
-          <button type="button" data-open-win="win-crises"><i data-check-win="win-crises"></i><span data-i18n="wt_crises">Atrações e crises</span><span></span></button>
-          <button type="button" data-open-win="win-devlog"><i data-check-win="win-devlog"></i><span data-i18n="wt_devlog">Demo e novidades</span><span></span></button>
-          <button type="button" data-open-win="win-support"><i data-check-win="win-support"></i><span data-i18n="wt_support">Apoie o parque</span><span></span></button>
+          <button type="button" data-open-win="win-gallery"><i data-check-win="win-gallery"></i><span data-i18n="wt_gallery">Galeria</span><span></span></button>
+          <button type="button" data-open-win="win-catalog"><i data-check-win="win-catalog"></i><span data-i18n="wt_catalog">Espécies</span><span></span></button>
+          <button type="button" data-open-win="win-game"><i data-check-win="win-game"></i><span data-i18n="wt_game">O Jogo</span><span></span></button>
+          <button type="button" data-open-win="win-support"><i data-check-win="win-support"></i><span data-i18n="wt_support">Apoiar</span><span></span></button>
         </div>
       </details>
 
       <details>
         <summary data-i18n-html="menu_view"><u>V</u>er</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-set-theme="padrao" data-status-key="st_theme_padrao"><i data-check-theme="padrao">&#x2713;</i><span data-i18n="theme_padrao">Cores: Padrão</span><span>1</span></button>
-          <button type="button" data-set-theme="sorveteria" data-status-key="st_theme_sorveteria"><i data-check-theme="sorveteria"></i><span data-i18n="theme_sorveteria">Cores: Sorveteria</span><span>2</span></button>
-          <button type="button" data-set-theme="lanchonete" data-status-key="st_theme_lanchonete"><i data-check-theme="lanchonete"></i><span data-i18n="theme_lanchonete">Cores: Lanchonete</span><span>3</span></button>
+          <button type="button" data-set-wall="win31"><i data-check-wall="win31">&#x2713;</i><span data-i18n="wall_win31">Fundo: Prata (Win 3.1)</span><span></span></button>
+          <button type="button" data-set-wall="teal"><i data-check-wall="teal"></i><span data-i18n="wall_teal">Fundo: Verde-azulado (1993)</span><span></span></button>
+          <button type="button" data-set-wall="trama"><i data-check-wall="trama"></i><span data-i18n="wall_trama">Fundo: Trama 3.1</span><span></span></button>
+          <button type="button" data-set-wall="park-day"><i data-check-wall="park-day"></i><span data-i18n="wall_park_day">Fundo: Parque (dia)</span><span></span></button>
+          <button type="button" data-set-wall="park-night"><i data-check-wall="park-night"></i><span data-i18n="wall_park_night">Fundo: Parque (noite)</span><span></span></button>
           <hr>
-          <button type="button" data-set-time="day" data-status-key="st_day"><i data-check-time="day">&#x2713;</i><span data-i18n="time_day">Parque de dia</span><span>D</span></button>
-          <button type="button" data-set-time="night" data-status-key="st_night"><i data-check-time="night"></i><span data-i18n="time_night">Parque à noite</span><span>N</span></button>
-          <button type="button" data-toggle-bg data-status-key="st_bg_solid"><i data-check-bg></i><span data-i18n="view_solid">Fundo liso (1993)</span><span></span></button>
+          <button type="button" data-set-theme="padrao"><i data-check-theme="padrao">&#x2713;</i><span data-i18n="theme_padrao">Cores: Padrão</span><span>1</span></button>
+          <button type="button" data-set-theme="sorveteria"><i data-check-theme="sorveteria"></i><span data-i18n="theme_sorveteria">Cores: Sorveteria</span><span>2</span></button>
+          <button type="button" data-set-theme="lanchonete"><i data-check-theme="lanchonete"></i><span data-i18n="theme_lanchonete">Cores: Lanchonete</span><span>3</span></button>
           <hr>
-          <button type="button" data-toggle-crt data-status-key="st_crt"><i data-check-crt></i><span data-i18n="view_crt">Tela de tubo (CRT)</span><span>T</span></button>
-          <button type="button" data-toggle-sound data-status-key="st_sound"><i data-check-sound>&#x2713;</i><span data-i18n="view_sound">Sons da interface</span><span>M</span></button>
-          <button type="button" data-toggle-helio data-status-key="st_helio_toggle"><i data-check-helio>&#x2713;</i><span data-i18n="view_helio">Mostrar Hélio</span><span>H</span></button>
-        </div>
-      </details>
-
-      <details>
-        <summary data-i18n-html="menu_lang"><u>I</u>dioma</summary>
-        <div class="sis-lista-menu">
-          <button type="button" data-set-lang="pt"><i data-check-lang="pt">&#x2713;</i><span>Português (BR)</span><span></span></button>
-          <button type="button" data-set-lang="en"><i data-check-lang="en"></i><span>English (US)</span><span></span></button>
+          <button type="button" data-toggle-crt><i data-check-crt></i><span data-i18n="view_crt">Tela de tubo (CRT)</span><span>T</span></button>
+          <button type="button" data-toggle-sound><i data-check-sound>&#x2713;</i><span data-i18n="view_sound">Sons</span><span>M</span></button>
         </div>
       </details>
 
       <details>
         <summary data-i18n-html="menu_help"><u>A</u>juda</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-open-win="win-about" data-status-key="st_about"><i></i><span data-i18n="menu_about">Sobre o Perfeitamente Seguro...</span><span>F1</span></button>
+          <button type="button" data-open-win="win-support"><i></i><span data-i18n="menu_about">Sobre e links...</span><span>F1</span></button>
           <hr>
           <button type="button" data-action="youtube"><i></i><span>YouTube @perfeitamenteseguro</span><span></span></button>
           <button type="button" data-action="tiktok"><i></i><span>TikTok @perfeitamenteseguro</span><span></span></button>
@@ -96,10 +84,6 @@
       <button type="button" class="top-tool-btn" id="btn-sound" aria-pressed="true" aria-label="Som" data-status-key="st_sound">
         <img id="sound-icon" src="assets/barra/s_som.png" alt="">
       </button>
-      <button type="button" class="top-tool-btn" id="btn-cycle-theme" data-status-key="st_cycle_theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span class="tool-label" id="theme-quick-label">Padrão</span>
-      </button>
       <button type="button" class="flag-btn" data-lang="pt" aria-label="Português" title="Português" aria-pressed="true" data-status-key="st_lang_pt">
         <i aria-hidden="true"></i><span>PT</span>
       </button>
@@ -109,74 +93,14 @@
     </div>
   </header>
 
-  <!-- Palco Desktop Windows 3.1 sobre o Parque -->
-  <main class="desktop-stage" id="desktop-stage" data-time="day" data-bg="park">
+  <!-- Área de Trabalho Windows 3.1 (fundo padrão prata #C0C0C0 do Win 3.1) -->
+  <main class="desktop-stage" id="desktop-stage" data-wall="win31">
 
-    <!-- Camada Interativa do Mapa (Pinos clicáveis + Caixas/Dinos soltos) -->
-    <div class="park-layer" id="park-layer">
-      <button type="button" class="map-pin" style="left: 55%; top: 18%;" data-pin="dino" data-status-key="st_pin_dino" aria-label="Cercado de tricerátopos">
-        <span class="map-pin-label" data-i18n="pin_dino">Cercado: Tricerátopos</span>
-        <span class="sis-pino"><img src="assets/pinos/dino.png" width="22" height="22" alt=""></span>
-      </button>
-      <button type="button" class="map-pin" style="left: 46%; top: 38%;" data-pin="overlook" data-status-key="st_pin_overlook" aria-label="Mirante">
-        <span class="map-pin-label" data-i18n="pin_overlook">Mirante — Ver galeria</span>
-        <span class="sis-pino"><img src="assets/pinos/olho.png" width="22" height="22" alt=""></span>
-      </button>
-      <button type="button" class="map-pin" style="left: 33%; top: 63%;" data-pin="icecream" data-status-key="st_pin_icecream" aria-label="Sorveteria">
-        <span class="map-pin-label" data-i18n="pin_icecream">Sorveteria — Apoiar parque</span>
-        <span class="sis-pino"><img src="assets/pinos/sorvete.png" width="22" height="22" alt=""></span>
-      </button>
-      <button type="button" class="map-pin" style="left: 78%; top: 48%;" data-pin="alert" data-status-key="st_pin_alert" aria-label="Aviso de cerca">
-        <span class="map-pin-label" data-i18n="pin_alert">Cerca rangendo — Ver crises</span>
-        <span class="sis-pino sis-atencao"><img src="assets/barra/aviso.png" width="22" height="22" alt=""></span>
-      </button>
-    </div>
-
-    <!-- HUD Superior Esquerdo (Painel de Números ao Vivo) -->
-    <div class="sis-painel hud-top-left" role="status" aria-label="Números do parque">
-      <span class="hud-stat"><img src="assets/pinos/numero-moeda.png" alt=""><span class="hud-cash" id="hud-cash">$ 12.400</span></span>
-      <span class="sis-traco" aria-hidden="true"></span>
-      <span class="hud-stat"><img src="assets/pinos/numero-gente.png" alt=""><span id="hud-guests">520</span></span>
-      <span class="sis-traco" aria-hidden="true"></span>
-      <span class="hud-stat"><img src="assets/pinos/dino.png" alt=""><span id="hud-dinos">14</span></span>
-      <span class="sis-traco" aria-hidden="true"></span>
-      <span class="hud-stat" title="Nota do parque">
-        <img src="assets/pinos/numero-nota.png" alt="">
-        <span class="sis-gomos" id="hud-rating">
-          <i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="a"></i>
-        </span>
-      </span>
-    </div>
-
-    <!-- Placa HORAS SEM ACIDENTE (Canto Superior Direito) -->
-    <div class="hud-top-right">
-      <div class="sign-board" aria-live="polite">
-        <div class="sign-screen">
-          <span class="sign-label" data-i18n="sign_label">HORAS SEM ACIDENTE</span>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="sign-count" id="accident-hours">04</span>
-            <span class="sign-filed" id="filed-badge">0</span>
-          </div>
-        </div>
-        <div class="sign-actions">
-          <button type="button" class="sis-botao sign-mini-btn" id="btn-log-incident" data-status-key="st_log"><span data-i18n="sign_log">Registrar</span></button>
-          <button type="button" class="sis-botao sign-mini-btn" id="btn-file-incident" data-status-key="st_file"><span data-i18n="sign_file">Arquivar</span></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Banner Modo Caixa -->
-    <div class="crate-banner" id="crate-banner">
-      <img src="assets/barra/caixa.png" width="28" height="28" alt="">
-      <span data-i18n="crate_banner">Clique no gramado para soltar uma caixa de dinossauro ($ 600)</span>
-      <button type="button" class="sis-botao sign-mini-btn" id="btn-exit-crate"><span data-i18n="btn_cancel">Parar</span></button>
-    </div>
-
-    <!-- Ícones do Desktop Windows 3.1 -->
-    <nav class="desktop-icons" aria-label="Ícones da área de trabalho">
+    <!-- 5 Ícones Limpos -->
+    <nav class="desktop-icons" aria-label="Programas">
       <button type="button" class="desk-icon" data-open-win="win-play" data-status-key="st_icon_play">
         <span class="desk-icon-box"><img src="assets/barra/parque.png" alt=""></span>
-        <span class="desk-icon-label" data-i18n="di_play">Jogar.exe</span>
+        <span class="desk-icon-label" data-i18n="di_play">Jogar</span>
       </button>
       <button type="button" class="desk-icon" data-open-win="win-gallery" data-status-key="st_icon_gallery">
         <span class="desk-icon-box"><img src="assets/barra/olhar.png" alt=""></span>
@@ -186,36 +110,24 @@
         <span class="desk-icon-box"><img src="assets/barra/pecas.png" alt=""></span>
         <span class="desk-icon-label" data-i18n="di_catalog">Espécies</span>
       </button>
-      <button type="button" class="desk-icon" data-open-win="win-park" data-status-key="st_icon_park">
-        <span class="desk-icon-box"><img src="assets/barra/cercado.png" alt=""></span>
-        <span class="desk-icon-label" data-i18n="di_park">O Parque</span>
-      </button>
-      <button type="button" class="desk-icon" data-open-win="win-crises" data-status-key="st_icon_crises">
-        <span class="desk-icon-box"><img src="assets/barra/aviso.png" alt=""></span>
-        <span class="desk-icon-label" data-i18n="di_crises">Crises</span>
-      </button>
-      <button type="button" class="desk-icon" data-open-win="win-devlog" data-status-key="st_icon_devlog">
+      <button type="button" class="desk-icon" data-open-win="win-game" data-status-key="st_icon_game">
         <span class="desk-icon-box"><img src="assets/barra/metas.png" alt=""></span>
-        <span class="desk-icon-label" data-i18n="di_devlog">Devlog.txt</span>
+        <span class="desk-icon-label" data-i18n="di_game">O Jogo</span>
       </button>
       <button type="button" class="desk-icon" data-open-win="win-support" data-status-key="st_icon_support">
         <span class="desk-icon-box"><img src="assets/barra/contas.png" alt=""></span>
         <span class="desk-icon-label" data-i18n="di_support">Apoiar</span>
       </button>
-      <button type="button" class="desk-icon" data-open-win="win-about" data-status-key="st_about">
-        <span class="desk-icon-box"><img src="assets/barra/info.png" alt=""></span>
-        <span class="desk-icon-label" data-i18n="di_about">Sobre</span>
-      </button>
     </nav>
 
     <!-- Bandeja de Janelas Minimizadas (Win 3.1) -->
-    <div class="minimized-tray" id="minimized-tray" aria-label="Janelas minimizadas"></div>
+    <div class="minimized-tray" id="minimized-tray" aria-label="Minimizadas"></div>
 
-    <!-- Camada das Janelas Win 3.1 -->
+    <!-- Camada de Janelas -->
     <div class="windows-layer" id="windows-layer">
 
-      <!-- JANELA 1: Perfeitamente Seguro (Launcher / Home) -->
-      <section class="sis-janela os-window" id="win-play" data-icon="assets/barra/parque.png" data-default-x="156" data-default-y="74" data-default-w="648" data-default-h="532" aria-labelledby="t-win-play">
+      <!-- 1. PERFEITAMENTE SEGURO (Aberta no centro ao entrar) -->
+      <section class="sis-janela os-window" id="win-play" data-icon="assets/barra/parque.png" data-default-w="648" data-default-h="420" aria-labelledby="t-win-play">
         <div class="sis-dentro">
           <header class="sis-titulo">
             <button type="button" class="sis-fechar" data-close-win="win-play" aria-label="Fechar"></button>
@@ -224,15 +136,12 @@
           </header>
           <div class="sis-corpo">
             <div class="play-top">
-              <div>
-                <button type="button" class="logo-trigger" id="logo-trigger" data-status-key="st_logo">
-                  <span class="logo-sprite" id="hero-logo-sprite" role="img" aria-label="Perfeitamente Seguro"></span>
-                </button>
-                <span class="logo-flavor-tip" id="logo-flavor-tip">Sorvete: morango (clique)</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:10px">
-                <b data-i18n="hero_tagline">Tycoon de parque de dinossauros — com dentes.</b>
-                <p data-i18n="hero_desc">Você desenha os cercados, traça os caminhos, escolhe onde cada caixa cai e tenta transformar visitantes curiosos em visitantes pagantes. De preferência, inteiros.</p>
+              <button type="button" class="logo-trigger" id="logo-trigger" data-status-key="st_logo">
+                <span class="logo-sprite" id="hero-logo-sprite" role="img" aria-label="Perfeitamente Seguro"></span>
+              </button>
+              <div class="play-copy">
+                <b data-i18n="hero_tagline">Parque de dinossauros aberto ao público.</b>
+                <p data-i18n="hero_desc">Você constrói os cercados, compra os bichos e escolhe onde cada caixa cai. O Hélio cuida da papelada.</p>
               </div>
             </div>
 
@@ -247,41 +156,32 @@
               </a>
               <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener" data-status-key="st_devlog">
                 <img src="assets/barra/info.png" width="24" height="24" alt="">
-                <span data-i18n="cta_devlog">Devlog 0.4.5</span>
+                <span>Devlog</span>
               </a>
             </div>
 
-            <div class="sis-fundo" style="white-space:normal;padding:4px 10px" data-i18n="hero_platforms">Demo gratuita no navegador (PC e celular) · Português e English · Sem conta</div>
-
-            <div class="play-shortcuts">
-              <button type="button" class="sis-botao" data-open-win="win-catalog"><span data-i18n="sc_catalog">Ver 14 espécies</span></button>
-              <button type="button" class="sis-botao" data-open-win="win-gallery"><span data-i18n="sc_gallery">Ver 9 capturas</span></button>
-              <button type="button" class="sis-botao" data-action="crate"><span data-i18n="sc_crate">Soltar caixa no mapa</span></button>
-            </div>
+            <div class="sis-fundo play-foot" data-i18n="hero_platforms">Demo gratuita no navegador (PC e celular) · 14 espécies · 8 níveis · Português e English</div>
           </div>
         </div>
       </section>
 
-      <!-- JANELA 2: Galeria do Parque -->
-      <section class="sis-janela os-window" id="win-gallery" data-icon="assets/barra/olhar.png" data-default-x="560" data-default-y="124" data-default-w="786" data-default-h="460" aria-labelledby="t-win-gallery">
+      <!-- 2. GALERIA -->
+      <section class="sis-janela os-window" id="win-gallery" data-icon="assets/barra/olhar.png" data-default-w="780" data-default-h="452" aria-labelledby="t-win-gallery">
         <div class="sis-dentro">
           <header class="sis-titulo">
             <button type="button" class="sis-fechar" data-close-win="win-gallery" aria-label="Fechar"></button>
-            <h2 id="t-win-gallery" data-i18n="wt_gallery">Galeria do parque</h2>
+            <h2 id="t-win-gallery" data-i18n="wt_gallery">Galeria</h2>
             <button type="button" class="sis-mini" data-min-win="win-gallery" aria-label="Minimizar"></button>
           </header>
           <div class="sis-corpo">
             <div class="gallery-layout">
               <div class="gallery-stage">
                 <img id="gallery-main-img" src="assets/prints/parque.png" alt="">
-                <div class="gallery-caption-bar">
-                  <div style="flex:1;min-width:180px">
-                    <b id="gallery-main-title"></b>
-                    <span id="gallery-main-desc" style="display:block"></span>
-                  </div>
+                <div class="gallery-bar">
+                  <span id="gallery-main-title"></span>
                   <div style="display:flex;gap:6px;flex:none">
-                    <button type="button" class="sis-botao" style="min-width:42px;padding:4px 10px" id="gal-prev" aria-label="Anterior"><span>&lt;</span></button>
-                    <button type="button" class="sis-botao" style="min-width:42px;padding:4px 10px" id="gal-next" aria-label="Próxima"><span>&gt;</span></button>
+                    <button type="button" class="sis-botao" style="min-width:40px;padding:4px 10px" id="gal-prev" aria-label="Anterior"><span>&lt;</span></button>
+                    <button type="button" class="sis-botao" style="min-width:40px;padding:4px 10px" id="gal-next" aria-label="Próxima"><span>&gt;</span></button>
                     <button type="button" class="sis-botao" style="min-width:0;padding:4px 12px" id="gal-expand"><span data-i18n="gal_expand">Ampliar</span></button>
                   </div>
                 </div>
@@ -292,19 +192,19 @@
         </div>
       </section>
 
-      <!-- JANELA 3: Catálogo de Espécies -->
-      <section class="sis-janela os-window" id="win-catalog" data-icon="assets/barra/pecas.png" data-default-x="164" data-default-y="72" data-default-w="1016" data-default-h="546" aria-labelledby="t-win-catalog">
+      <!-- 3. ESPÉCIES -->
+      <section class="sis-janela os-window" id="win-catalog" data-icon="assets/barra/pecas.png" data-default-w="960" data-default-h="536" aria-labelledby="t-win-catalog">
         <div class="sis-dentro">
           <header class="sis-titulo">
             <button type="button" class="sis-fechar" data-close-win="win-catalog" aria-label="Fechar"></button>
-            <h2 id="t-win-catalog" data-i18n="sec_catalog">Catálogo de espécies — Fornecedor oficial</h2>
+            <h2 id="t-win-catalog" data-i18n="wt_catalog">Espécies</h2>
             <button type="button" class="sis-mini" data-min-win="win-catalog" aria-label="Minimizar"></button>
           </header>
           <div class="sis-corpo">
             <div class="tabs-row" role="tablist">
-              <button type="button" class="sis-botao" role="tab" data-cat="herb" aria-pressed="true"><span data-i18n="cat_herb">Herbívoros (7)</span></button>
-              <button type="button" class="sis-botao" role="tab" data-cat="carn" aria-pressed="false"><span data-i18n="cat_carn">Carnívoros (3)</span></button>
-              <button type="button" class="sis-botao" role="tab" data-cat="aqua" aria-pressed="false"><span data-i18n="cat_aqua">Aquáticos (3)</span></button>
+              <button type="button" class="sis-botao" role="tab" data-cat="herb" aria-pressed="true"><span data-i18n="cat_herb">Herbívoros</span></button>
+              <button type="button" class="sis-botao" role="tab" data-cat="carn" aria-pressed="false"><span data-i18n="cat_carn">Carnívoros</span></button>
+              <button type="button" class="sis-botao" role="tab" data-cat="aqua" aria-pressed="false"><span data-i18n="cat_aqua">Aquáticos</span></button>
             </div>
             <div class="catalog-wrap">
               <div class="dino-grid" id="dino-grid" role="list"></div>
@@ -318,182 +218,107 @@
                 </div>
                 <div class="dino-sheet-about" id="ds-about"></div>
                 <ul class="sis-wire-list">
-                  <li><span data-i18n="ds_fence">Cerca mínima</span><span class="wire-row-val" id="ds-fence"></span></li>
+                  <li><span data-i18n="ds_fence">Cerca</span><span class="wire-row-val" id="ds-fence"></span></li>
                   <li><span data-i18n="ds_area">Espaço</span><span class="wire-row-val" id="ds-area"></span></li>
-                  <li><span data-i18n="ds_social">Convivência</span><span class="wire-row-val" id="ds-social"></span></li>
-                  <li><span data-i18n="ds_names">Nomes</span><span class="wire-row-val" id="ds-names"></span></li>
                   <li><span data-i18n="ds_appeal">Atrai</span><span class="sis-gomos" id="ds-appeal"></span></li>
                 </ul>
                 <div class="dino-sheet-foot">
                   <span class="sis-preco sis-bom" id="ds-price">$ 600</span>
-                  <button type="button" class="sis-botao sis-padrao" id="btn-drop-selected" data-status-key="st_drop_selected"><span data-i18n="ds_drop">Soltar no mapa</span></button>
+                  <a class="sis-botao sis-padrao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><span data-i18n="cta_play">Jogar agora</span></a>
                 </div>
               </aside>
             </div>
-            <div class="ptero-note">
-              <span class="sis-pino sis-atencao" style="margin-bottom:0;flex:none"><img src="assets/pinos/olho.png" width="22" height="22" alt=""></span>
-              <p data-i18n="ptero_note"></p>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- JANELA 4: Como Funciona o Parque (4 Abas) -->
-      <section class="sis-janela os-window" id="win-park" data-icon="assets/barra/cercado.png" data-default-x="252" data-default-y="108" data-default-w="680" data-default-h="440" aria-labelledby="t-win-park">
+      <!-- 4. O JOGO (Como funciona · Crises · Novidades) -->
+      <section class="sis-janela os-window" id="win-game" data-icon="assets/barra/metas.png" data-default-w="680" data-default-h="466" aria-labelledby="t-win-game">
         <div class="sis-dentro">
           <header class="sis-titulo">
-            <button type="button" class="sis-fechar" data-close-win="win-park" aria-label="Fechar"></button>
-            <h2 id="t-win-park" data-i18n="wt_park">Como funciona o parque</h2>
-            <button type="button" class="sis-mini" data-min-win="win-park" aria-label="Minimizar"></button>
+            <button type="button" class="sis-fechar" data-close-win="win-game" aria-label="Fechar"></button>
+            <h2 id="t-win-game" data-i18n="wt_game">O Jogo</h2>
+            <button type="button" class="sis-mini" data-min-win="win-game" aria-label="Minimizar"></button>
           </header>
           <div class="sis-corpo">
             <div class="tabs-row" role="tablist">
-              <button type="button" class="sis-botao" data-park-tab="build" aria-pressed="true"><span data-i18n="ptab_build">Construir</span></button>
-              <button type="button" class="sis-botao" data-park-tab="dinos" aria-pressed="false"><span data-i18n="ptab_dinos">Dinossauros</span></button>
-              <button type="button" class="sis-botao" data-park-tab="guests" aria-pressed="false"><span data-i18n="ptab_guests">Visitantes</span></button>
-              <button type="button" class="sis-botao" data-park-tab="staff" aria-pressed="false"><span data-i18n="ptab_staff">Equipe</span></button>
+              <button type="button" class="sis-botao" data-gtab="demo" aria-pressed="true"><span data-i18n="gtab_demo">Na demo</span></button>
+              <button type="button" class="sis-botao" data-gtab="crises" aria-pressed="false"><span data-i18n="gtab_crises">Crises</span></button>
+              <button type="button" class="sis-botao" data-gtab="devlog" aria-pressed="false"><span data-i18n="gtab_devlog">Novidades</span></button>
             </div>
-            <div class="pillar-panel" id="park-tab-content"></div>
-          </div>
-        </div>
-      </section>
 
-      <!-- JANELA 5: Atrações & Crises -->
-      <section class="sis-janela os-window" id="win-crises" data-icon="assets/barra/aviso.png" data-default-x="294" data-default-y="92" data-default-w="740" data-default-h="510" aria-labelledby="t-win-crises">
-        <div class="sis-dentro">
-          <header class="sis-titulo">
-            <button type="button" class="sis-fechar" data-close-win="win-crises" aria-label="Fechar"></button>
-            <h2 id="t-win-crises" data-i18n="wt_crises">Atrações e crises</h2>
-            <button type="button" class="sis-mini" data-min-win="win-crises" aria-label="Minimizar"></button>
-          </header>
-          <div class="sis-corpo">
-            <div class="tabs-row">
-              <button type="button" class="sis-botao" data-crise-tab="crises" aria-pressed="true"><span data-i18n="ctab_crises">7 Crises</span></button>
-              <button type="button" class="sis-botao" data-crise-tab="rides" aria-pressed="false"><span data-i18n="ctab_rides">4 Atrações</span></button>
+            <div id="gtab-demo">
+              <ul class="sis-wire-list" id="demo-list" style="margin-bottom:14px"></ul>
+              <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener">
+                <img src="assets/barra/metas.png" width="22" height="22" alt="">
+                <span data-i18n="cta_roadmap">Roadmap no Trello</span>
+              </a>
             </div>
-            <div id="crises-tab-crises">
-              <ul class="sis-wire-list" id="crises-list" style="margin-bottom:12px"></ul>
-              <div class="choice-demo">
-                <b data-i18n="choice_title">Quando acontece: Registrar ou Arquivar</b>
-                <span data-i18n="choice_desc"></span>
-              </div>
-            </div>
-            <div id="crises-tab-rides" style="display:none">
-              <div class="rides-grid" id="rides-grid"></div>
-              <div class="choice-demo">
-                <b data-i18n="shelter_title">Sala de espera (abrigo)</b>
-                <span data-i18n="shelter_desc"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- JANELA 6: Demo, Roadmap & Devlog -->
-      <section class="sis-janela os-window" id="win-devlog" data-icon="assets/barra/metas.png" data-default-x="336" data-default-y="100" data-default-w="720" data-default-h="500" aria-labelledby="t-win-devlog">
-        <div class="sis-dentro">
-          <header class="sis-titulo">
-            <button type="button" class="sis-fechar" data-close-win="win-devlog" aria-label="Fechar"></button>
-            <h2 id="t-win-devlog" data-i18n="wt_devlog">Demo e novidades (v0.4.5)</h2>
-            <button type="button" class="sis-mini" data-min-win="win-devlog" aria-label="Minimizar"></button>
-          </header>
-          <div class="sis-corpo">
-            <div class="tabs-row">
-              <button type="button" class="sis-botao" data-dev-tab="demo" aria-pressed="true"><span data-i18n="dtab_demo">Na demo grátis</span></button>
-              <button type="button" class="sis-botao" data-dev-tab="log" aria-pressed="false"><span data-i18n="dtab_log">Devlog 0.4.5</span></button>
-            </div>
-            <div id="dev-tab-demo">
-              <div id="demo-checklist" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"></div>
-              <fieldset class="sis-grupo" style="margin-bottom:14px">
-                <legend data-i18n="roadmap_group">Desenvolvimento em andamento</legend>
-                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
-                  <div>
-                    <div style="display:flex;justify-content:space-between"><span data-i18n="prog_demo"></span><b>100%</b></div>
-                    <div class="sis-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--v:100%"><span>100%</span><span class="sis-cheio" aria-hidden="true">100%</span></div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between"><span data-i18n="prog_lang"></span><b>100%</b></div>
-                    <div class="sis-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--v:100%"><span>100%</span><span class="sis-cheio" aria-hidden="true">100%</span></div>
+            <div id="gtab-crises" style="display:none">
+              <ul class="sis-wire-list" id="crises-list"></ul>
+              <div class="sign-inline">
+                <div>
+                  <div class="sign-label" data-i18n="sign_label">HORAS SEM ACIDENTE</div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="sign-count" id="accident-hours">04</span>
+                    <span class="sign-filed" id="filed-badge"></span>
                   </div>
                 </div>
-                <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><img src="assets/barra/metas.png" width="22" height="22" alt=""><span data-i18n="cta_roadmap"></span></a>
-              </fieldset>
-              <a class="sis-botao sis-padrao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><span data-i18n="cta_play_free"></span></a>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="sis-botao sign-mini-btn" id="btn-log-incident"><span data-i18n="sign_log">Registrar</span></button>
+                  <button type="button" class="sis-botao sign-mini-btn" id="btn-file-incident"><span data-i18n="sign_file">Arquivar</span></button>
+                </div>
+              </div>
             </div>
-            <div id="dev-tab-log" style="display:none">
+
+            <div id="gtab-devlog" style="display:none">
               <div id="devlog-entries"></div>
-              <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener"><img src="assets/barra/aberta.png" width="22" height="22" alt=""><span data-i18n="cta_all_devlog"></span></a>
+              <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener">
+                <img src="assets/barra/aberta.png" width="22" height="22" alt="">
+                <span data-i18n="cta_all_devlog">Devlog completo</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- JANELA 7: Apoie o Parque & Redes -->
-      <section class="sis-janela os-window" id="win-support" data-icon="assets/barra/contas.png" data-default-x="378" data-default-y="116" data-default-w="640" data-default-h="446" aria-labelledby="t-win-support">
+      <!-- 5. APOIAR & SOBRE -->
+      <section class="sis-janela os-window" id="win-support" data-icon="assets/barra/contas.png" data-default-w="580" data-default-h="426" aria-labelledby="t-win-support">
         <div class="sis-dentro">
           <header class="sis-titulo">
             <button type="button" class="sis-fechar" data-close-win="win-support" aria-label="Fechar"></button>
-            <h2 id="t-win-support" data-i18n="wt_support">Apoie o parque</h2>
+            <h2 id="t-win-support" data-i18n="wt_support">Apoiar</h2>
             <button type="button" class="sis-mini" data-min-win="win-support" aria-label="Minimizar"></button>
           </header>
           <div class="sis-corpo">
             <div class="support-top">
-              <div style="display:flex;align-items:flex-end;gap:6px">
-                <img src="assets/marca/helio-feliz.png" width="108" height="112" alt="Hélio feliz">
-                <img src="assets/parque/sorvete.png" width="68" height="58" alt="Sorveteria">
-              </div>
+              <img src="assets/marca/helio-feliz.png" width="96" height="100" alt="Hélio">
               <div style="display:flex;flex-direction:column;gap:10px">
-                <p data-i18n="support_desc"></p>
+                <p data-i18n="support_desc">A demo é gratuita. Se você se divertiu, pode pagar um sorvete pro Hélio no Ko-fi.</p>
                 <div>
-                  <a class="sis-botao sis-padrao" href="https://ko-fi.com/perfeitamenteseguro" target="_blank" rel="noopener" data-status-key="st_kofi">
+                  <a class="sis-botao sis-padrao" href="https://ko-fi.com/perfeitamenteseguro" target="_blank" rel="noopener">
                     <img src="assets/pinos/sorvete.png" width="22" height="22" alt="">
-                    <span data-i18n="cta_kofi">Sorvete pro Hélio (Ko-fi)</span>
+                    <span data-i18n="cta_kofi">Ko-fi</span>
                   </a>
                 </div>
               </div>
             </div>
 
-            <fieldset class="sis-grupo">
-              <legend data-i18n="sec_follow">Acompanhe o desenvolvimento</legend>
-              <div class="social-grid">
-                <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><img src="assets/barra/parque.png" width="22" height="22" alt=""><span data-i18n="link_web">Jogar no site</span></a>
-                <a class="sis-botao" id="link-itch-social" href="https://aragxmi.itch.io/perfeitamente-seguro" target="_blank" rel="noopener"><img src="assets/barra/pasta.png" width="22" height="22" alt=""><span>itch.io</span></a>
-                <a class="sis-botao" href="https://www.youtube.com/@perfeitamenteseguro" target="_blank" rel="noopener"><img src="assets/barra/olhar.png" width="22" height="22" alt=""><span>YouTube</span></a>
-                <a class="sis-botao" href="https://www.tiktok.com/@perfeitamenteseguro" target="_blank" rel="noopener"><img src="assets/barra/vel2.png" width="22" height="22" alt=""><span>TikTok</span></a>
-                <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><img src="assets/barra/metas.png" width="22" height="22" alt=""><span data-i18n="link_trello">Roadmap Trello</span></a>
-                <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener"><img src="assets/barra/info.png" width="22" height="22" alt=""><span>Devlog</span></a>
-              </div>
-            </fieldset>
-          </div>
-        </div>
-      </section>
-
-      <!-- JANELA 8: Sobre o Perfeitamente Seguro -->
-      <section class="sis-janela os-window" id="win-about" data-icon="assets/barra/info.png" data-default-x="410" data-default-y="148" data-default-w="612" data-default-h="380" aria-labelledby="t-win-about">
-        <div class="sis-dentro">
-          <header class="sis-titulo">
-            <button type="button" class="sis-fechar" data-close-win="win-about" aria-label="Fechar"></button>
-            <h2 id="t-win-about" data-i18n="about_title">Sobre o Perfeitamente Seguro</h2>
-            <button type="button" class="sis-mini" data-min-win="win-about" aria-label="Minimizar"></button>
-          </header>
-          <div class="sis-corpo">
-            <div class="about-grid">
-              <button type="button" class="logo-trigger" id="about-logo-trigger" data-status-key="st_logo">
-                <span class="logo-sprite" id="about-logo-sprite" role="img" aria-label="Logo"></span>
-              </button>
-              <div style="display:flex;flex-direction:column;gap:8px">
-                <b data-i18n="about_name">Perfeitamente Seguro — v0.4.5</b>
-                <p data-i18n="about_text"></p>
-                <p data-i18n="about_easter"></p>
-                <a class="felipe-brand" href="https://madebyfelipe.com.br" target="_blank" rel="noopener" data-status-key="st_felipe">
-                  <span class="felipe-placa" aria-hidden="true"></span>
-                  <span>
-                    <span class="felipe-wordmark">Made by Felipe</span>
-                    <span style="display:block">madebyfelipe.com.br</span>
-                  </span>
-                </a>
-              </div>
+            <div class="social-grid">
+              <a class="sis-botao" href="https://www.youtube.com/@perfeitamenteseguro" target="_blank" rel="noopener"><img src="assets/barra/olhar.png" width="22" height="22" alt=""><span>YouTube</span></a>
+              <a class="sis-botao" href="https://www.tiktok.com/@perfeitamenteseguro" target="_blank" rel="noopener"><img src="assets/barra/vel2.png" width="22" height="22" alt=""><span>TikTok</span></a>
+              <a class="sis-botao" id="link-itch-social" href="https://aragxmi.itch.io/perfeitamente-seguro" target="_blank" rel="noopener"><img src="assets/barra/pasta.png" width="22" height="22" alt=""><span>itch.io</span></a>
+              <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><img src="assets/barra/metas.png" width="22" height="22" alt=""><span>Trello</span></a>
             </div>
+
+            <a class="felipe-brand" href="https://madebyfelipe.com.br" target="_blank" rel="noopener">
+              <span class="felipe-placa" aria-hidden="true"></span>
+              <span>
+                <span class="felipe-wordmark">Made by Felipe</span>
+                <span style="display:block">madebyfelipe.com.br</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
@@ -501,69 +326,45 @@
     </div>
   </main>
 
-  <!-- Hélio Persistente no Canto Inferior Direito -->
+  <!-- Hélio discreto no canto (balão só abre ao clicar) -->
   <aside class="helio-dock" id="helio-dock" aria-label="Hélio">
     <div class="sis-balao helio-bubble">
       <div class="helio-bubble-head">
         <span>Hélio</span>
-        <button type="button" class="helio-dismiss" id="btn-helio-dismiss" aria-label="Dispensar Hélio" data-status-key="st_helio_dismiss">×</button>
+        <button type="button" class="helio-dismiss" id="btn-helio-close" aria-label="Fechar">×</button>
       </div>
       <p id="helio-text"></p>
       <div class="sis-opcoes">
-        <button type="button" class="sis-botao sis-padrao" id="btn-helio-next" data-status-key="st_helio_next"><span data-i18n="helio_next">Outro recado</span></button>
-        <button type="button" class="sis-botao" id="btn-helio-safety" data-status-key="st_helio_safety"><span data-i18n="helio_safety">E as cercas?</span></button>
+        <button type="button" class="sis-botao sis-padrao" id="btn-helio-next"><span data-i18n="helio_next">Outro recado</span></button>
       </div>
     </div>
     <button type="button" class="helio-avatar-btn" id="helio-btn" data-status-key="st_helio" aria-label="Falar com o Hélio">
-      <img id="helio-img" src="assets/marca/helio-normal.png" width="140" height="146" alt="Hélio">
+      <img id="helio-img" src="assets/marca/helio-normal.png" width="96" height="100" alt="Hélio">
+      <span class="helio-tag">Hélio</span>
     </button>
   </aside>
-
-  <!-- Barra de Ferramentas SIS 1993 na Base -->
-  <div class="bottom-dock-wrap">
-    <div class="bottom-dock" role="toolbar" aria-label="Barra do parque">
-      <span class="sis-perigo" aria-hidden="true"></span>
-      <div class="dock-group" style="margin-left:6px">
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-play" data-status-key="st_icon_play"><img src="assets/barra/parque.png" alt=""><span data-i18n="dock_play">Jogar</span></button>
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-gallery" data-status-key="st_icon_gallery"><img src="assets/barra/olhar.png" alt=""><span data-i18n="dock_gallery">Galeria</span></button>
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-catalog" data-status-key="st_icon_catalog"><img src="assets/barra/pecas.png" alt=""><span data-i18n="dock_species">Espécies</span></button>
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-park" data-status-key="st_icon_park"><img src="assets/barra/cercado.png" alt=""><span data-i18n="dock_park">Parque</span></button>
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-crises" data-status-key="st_icon_crises"><img src="assets/barra/aviso.png" alt=""><span data-i18n="dock_crises">Crises</span></button>
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-devlog" data-status-key="st_icon_devlog"><img src="assets/barra/metas.png" alt=""><span data-i18n="dock_news">Demo</span></button>
-        <button type="button" class="sis-botao dock-btn" data-dock-win="win-support" data-status-key="st_icon_support"><img src="assets/barra/contas.png" alt=""><span data-i18n="dock_support">Apoiar</span></button>
-      </div>
-      <span class="sis-traco" aria-hidden="true"></span>
-      <div class="dock-group" style="margin-right:6px">
-        <button type="button" class="sis-botao dock-btn icon-only crate-tool" id="btn-crate-tool" aria-pressed="false" title="Soltar caixa" aria-label="Soltar caixa de dinossauro" data-status-key="st_crate_tool"><img src="assets/barra/caixa.png" alt=""></button>
-        <button type="button" class="sis-botao dock-btn icon-only" id="btn-day" aria-pressed="true" title="Dia" aria-label="Dia" data-status-key="st_day"><img src="assets/barra/sol.png" alt=""></button>
-        <button type="button" class="sis-botao dock-btn icon-only" id="btn-night" aria-pressed="false" title="Noite" aria-label="Noite" data-status-key="st_night"><img src="assets/barra/lua.png" alt=""></button>
-      </div>
-      <span class="sis-perigo" aria-hidden="true"></span>
-    </div>
-  </div>
 
   <!-- Linha de Estado Fixa -->
   <footer class="statusbar" aria-live="polite">
     <div class="sis-estado">
       <div class="sis-fundo" id="status-msg"></div>
-      <div class="sis-fundo status-pill" id="status-wins">2 janelas</div>
-      <div class="sis-fundo status-pill" id="status-clock">SIS 1993 · v0.4.5</div>
+      <div class="sis-fundo status-pill" id="status-clock">SIS 1993</div>
     </div>
   </footer>
 
-  <!-- Lightbox da Galeria -->
+  <!-- Lightbox -->
   <div class="sis-modal-backdrop" id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <section class="sis-janela">
       <div class="sis-dentro">
         <header class="sis-titulo">
           <button type="button" class="sis-fechar" data-close-modal="modal-lightbox" aria-label="Fechar"></button>
-          <h2 id="lightbox-title">Imagem</h2>
+          <h2 id="lightbox-title">Galeria</h2>
         </header>
         <div class="sis-corpo" style="display:flex;flex-direction:column;gap:12px">
-          <img class="lightbox-img" id="lightbox-img" src="assets/prints/parque.png" alt="Captura do jogo">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <p id="lightbox-desc"></p>
-            <div style="display:flex;gap:8px">
+          <img class="lightbox-img" id="lightbox-img" src="assets/prints/parque.png" alt="">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span id="lightbox-desc"></span>
+            <div style="display:flex;gap:8px;flex:none">
               <button type="button" class="sis-botao" id="lb-prev"><span>&lt;</span></button>
               <button type="button" class="sis-botao" id="lb-next"><span>&gt;</span></button>
               <button type="button" class="sis-botao sis-padrao" data-close-modal="modal-lightbox"><span data-i18n="btn_close">Fechar</span></button>

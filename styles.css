@@ -1,6 +1,6 @@
-/* SIS 1993 Desktop OS — Perfeitamente Seguro / Perfectly Safe
-   Desktop interativo estilo Windows 3.1 rodando sobre o parque de dinossauros.
-   Regras SIS 1993: múltiplos de 2 px, canto 0, sem desfoque, sem gradiente suave. */
+/* Perfeitamente Seguro / Perfectly Safe — Desktop SIS 1993 (Windows 3.1)
+   Limpo, silencioso, sem poluição visual. Regras SIS 1993:
+   múltiplos de 2 px, canto 0, relevo alto/baixo/botão, sem desfoque nem gradiente suave. */
 
 html,
 body.sis {
@@ -16,8 +16,7 @@ body.sis {
 }
 
 .sis p,
-.sis li,
-.sis .win-selectable {
+.sis li {
   user-select: text;
   -webkit-user-select: text;
 }
@@ -48,10 +47,6 @@ body.sis {
 .sis a,
 .sis summary {
   cursor: pointer;
-}
-
-.sis button:disabled {
-  cursor: default;
 }
 
 /* ---------- Barra Superior Win 3.1 ---------- */
@@ -95,7 +90,6 @@ body.sis {
   border: 0;
   border-right: 2px solid var(--texto);
   box-shadow: var(--relevo-alto);
-  white-space: nowrap;
 }
 
 .top-tool-btn:active,
@@ -107,15 +101,6 @@ body.sis {
 .top-tool-btn img {
   width: 24px;
   height: 24px;
-}
-
-.theme-swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--texto);
-  background: var(--titulo);
-  flex: none;
 }
 
 .flag-btn {
@@ -154,10 +139,6 @@ body.sis {
   box-shadow: var(--relevo-baixo);
 }
 
-.flag-btn[aria-pressed="true"] i {
-  outline: 2px solid var(--titulo);
-}
-
 .flag-btn[aria-pressed="false"] i {
   filter: brightness(0.75);
 }
@@ -171,7 +152,7 @@ body.sis {
   line-height: 24px;
 }
 
-/* ---------- Palco Desktop 100vh sobre o Parque ---------- */
+/* ---------- Área de Trabalho Windows 3.1 ---------- */
 .desktop-stage {
   position: fixed;
   top: 38px;
@@ -179,6 +160,30 @@ body.sis {
   right: 0;
   bottom: 38px;
   overflow: hidden;
+  background-color: #c0c0c0;
+}
+
+/* Papel de parede padrão do Windows 3.1 (1992): cinza prata sólido #C0C0C0 */
+.desktop-stage[data-wall="win31"] {
+  background-color: #c0c0c0;
+  background-image: none;
+}
+
+/* Trama 3.1: padrão geométrico 8x8 clássico do Painel de Controle do Windows 3.1 */
+.desktop-stage[data-wall="trama"] {
+  background-color: var(--mesa);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='none'/%3E%3Crect x='0' y='0' width='8' height='2' fill='%23000000' fill-opacity='.18'/%3E%3Crect x='0' y='0' width='2' height='8' fill='%23000000' fill-opacity='.18'/%3E%3Crect x='8' y='8' width='8' height='2' fill='%23ffffff' fill-opacity='.14'/%3E%3Crect x='8' y='8' width='2' height='8' fill='%23ffffff' fill-opacity='.14'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Teal 1993 (Windows NT 3.1 / SIS 1993 --mesa) */
+.desktop-stage[data-wall="teal"] {
+  background-color: var(--mesa);
+  background-image: none;
+}
+
+/* Parque (opcional no menu Ver) */
+.desktop-stage[data-wall="park-day"] {
   background-color: #a9c65e;
   background-image: url("assets/telas/parque-sem-interface.png");
   background-position: center center;
@@ -186,18 +191,12 @@ body.sis {
   image-rendering: pixelated;
 }
 
-.desktop-stage[data-time="night"] {
+.desktop-stage[data-wall="park-night"] {
   background-color: #1c2f4d;
   background-image: url("assets/telas/noite.png");
-}
-
-.desktop-stage[data-bg="solid"] {
-  background-color: var(--mesa);
-  background-image: none;
-}
-
-.desktop-stage.crate-mode {
-  cursor: crosshair;
+  background-position: center center;
+  background-size: cover;
+  image-rendering: pixelated;
 }
 
 /* CRT scanline overlay (opcional em Ver -> Tela de tubo) */
@@ -209,7 +208,7 @@ body.sis {
   display: none;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.16) 0 2px,
+    rgba(0, 0, 0, 0.14) 0 2px,
     transparent 2px 4px
   );
 }
@@ -218,321 +217,35 @@ html[data-crt="on"] .crt-overlay {
   display: block;
 }
 
-/* ---------- Camada Interativa do Parque (Pinos, Caixas, Ondas, Dinos) ---------- */
-.park-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.desktop-stage.crate-mode .park-layer {
-  pointer-events: auto;
-}
-
-.map-pin {
-  position: absolute;
-  z-index: 14;
-  pointer-events: auto;
-  transform: translate(-50%, -100%);
-  transition: transform 90ms steps(2);
-}
-
-.map-pin:hover {
-  transform: translate(-50%, calc(-100% - 4px));
-}
-
-.map-pin .sis-pino {
-  margin-bottom: 0;
-}
-
-.map-pin-label {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 6px);
-  transform: translateX(-50%);
-  background: var(--popup);
-  border: 2px solid var(--texto);
-  box-shadow: 4px 4px 0 var(--sombra-preco);
-  padding: 0 8px;
-  white-space: nowrap;
-  font-weight: 700;
-  color: var(--texto);
-}
-
-.map-pin:hover .map-pin-label,
-.map-pin:focus-visible .map-pin-label {
-  display: block;
-}
-
-/* Caixa caindo, onda no chão e dinossauro solto */
-.crate-drop {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  margin-left: -24px;
-  margin-top: -42px;
-  z-index: 18;
-  pointer-events: none;
-  animation: crate-fall 420ms cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
-}
-
-.crate-drop.shaking {
-  animation: crate-shake 420ms steps(2) 2;
-}
-
-@keyframes crate-fall {
-  0% { transform: translateY(-220px) scale(0.95); }
-  85% { transform: translateY(0) scale(1.12, 0.85); }
-  100% { transform: translateY(0) scale(1, 1); }
-}
-
-@keyframes crate-shake {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-4px, -2px); }
-  50% { transform: translate(4px, 0); }
-  75% { transform: translate(-4px, 0); }
-  100% { transform: translate(0, 0); }
-}
-
-.ground-wave {
-  position: absolute;
-  width: 24px;
-  height: 16px;
-  margin-left: -12px;
-  margin-top: -8px;
-  border: 4px solid #fff8e6;
-  outline: 2px solid #000000;
-  z-index: 12;
-  pointer-events: none;
-  animation: wave-pop 520ms steps(6) forwards;
-}
-
-@keyframes wave-pop {
-  0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(7); opacity: 0; }
-}
-
-.park-dino {
-  position: absolute;
-  margin-left: -46px;
-  margin-top: -64px;
-  z-index: 15;
-  pointer-events: auto;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.park-dino img {
-  width: 92px;
-  height: 78px;
-  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.45));
-}
-
-.park-dino:hover img {
-  transform: translateY(-4px);
-}
-
-.park-dino-tag {
-  background: var(--popup);
-  border: 2px solid var(--texto);
-  padding: 0 6px;
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: 700;
-  color: var(--texto);
-  display: none;
-}
-
-.park-dino:hover .park-dino-tag {
-  display: block;
-}
-
-.floating-price {
-  position: absolute;
-  z-index: 25;
-  pointer-events: none;
-  transform: translate(-50%, -100%);
-  animation: price-rise 1500ms linear forwards;
-}
-
-@keyframes price-rise {
-  0% { opacity: 1; margin-top: 0; }
-  70% { opacity: 1; margin-top: -16px; }
-  100% { opacity: 0; margin-top: -36px; }
-}
-
-/* ---------- HUD Flutuante no Topo do Parque ---------- */
-.hud-top-left {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 30;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.hud-stat {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.hud-stat img {
-  width: 22px;
-  height: 22px;
-}
-
-.hud-cash {
-  color: #006400;
-  min-width: 102px;
-}
-
-.hud-cash.is-low {
-  color: var(--erro);
-}
-
-/* Placa HORAS SEM ACIDENTE (Jersey 15) */
-.hud-top-right {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 30;
-}
-
-.sign-board {
-  background: #14141c;
-  color: #fce300;
-  border: 4px solid #000000;
-  box-shadow: 6px 6px 0 var(--sombra-preco);
-  padding: 6px 10px 6px 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.sign-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.sign-label {
-  font-family: var(--font-placa);
-  font-size: 20px;
-  line-height: 20px;
-  color: #f7d154;
-  text-transform: uppercase;
-}
-
-.sign-count {
-  font-family: var(--font-placa);
-  font-size: 38px;
-  line-height: 34px;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-}
-
-.sign-count.is-zero {
-  color: var(--erro);
-}
-
-.sign-filed {
-  font-family: var(--font-sis);
-  font-size: 22px;
-  line-height: 24px;
-  background: var(--erro);
-  color: #ffffff;
-  font-weight: 700;
-  padding: 0 6px;
-  border: 2px solid #000000;
-  display: none;
-}
-
-.sign-filed.visible {
-  display: inline-block;
-}
-
-.sign-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sis .sign-mini-btn {
-  min-height: 28px;
-  min-width: 0;
-  padding: 0 10px;
-  font-size: 22px;
-  line-height: 24px;
-  color: var(--texto);
-}
-
-/* Banner flutuante do Modo Caixa */
-.crate-banner {
-  position: absolute;
-  top: 66px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 750;
-  display: none;
-  align-items: center;
-  gap: 12px;
-  background: var(--aviso);
-  color: var(--texto);
-  border: 2px solid var(--texto);
-  box-shadow: var(--sombra-popup);
-  padding: 6px 14px;
-  font-weight: 700;
-}
-
-.crate-banner.visible {
-  display: inline-flex;
-}
-
-/* ---------- Ícones do Desktop Windows 3.1 (Esquerda) ---------- */
+/* ---------- 5 Ícones Limpos no Desktop ---------- */
 .desktop-icons {
   position: absolute;
-  top: 66px;
-  left: 12px;
-  bottom: 54px;
+  top: 24px;
+  left: 20px;
   z-index: 20;
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
-  gap: 6px 8px;
-  align-content: flex-start;
-  pointer-events: none;
+  gap: 16px;
 }
 
 .desk-icon {
-  pointer-events: auto;
-  width: 122px;
-  padding: 2px;
+  width: 116px;
+  padding: 4px 2px;
   border: 0;
   background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 6px;
   text-align: center;
 }
 
 .desk-icon-box {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   background: var(--face);
   border: 2px solid var(--texto);
-  box-shadow: var(--relevo-alto), 4px 4px 0 var(--sombra-preco);
+  box-shadow: var(--relevo-alto);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -553,42 +266,36 @@ html[data-crt="on"] .crt-overlay {
   color: var(--texto);
   border: 2px solid var(--texto);
   padding: 0 6px;
-  line-height: 22px;
-  font-size: 22px;
-  max-width: 120px;
+  line-height: 24px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.desk-icon.is-open .desk-icon-label,
+.desk-icon.is-active .desk-icon-label,
 .desk-icon:hover .desk-icon-label,
 .desk-icon:focus-visible .desk-icon-label {
   background: var(--titulo);
   color: var(--sobre-titulo);
 }
 
-/* ---------- Bandeja de Janelas Minimizadas (Estilo Win 3.1) ---------- */
+/* ---------- Ícones Minimizados na Base (Estilo Win 3.1) ---------- */
 .minimized-tray {
   position: absolute;
-  left: 14px;
-  bottom: 72px;
-  z-index: 45;
+  left: 20px;
+  bottom: 16px;
+  z-index: 40;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  pointer-events: none;
+  gap: 12px;
 }
 
 .min-icon {
-  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px 4px 6px;
+  padding: 4px 12px 4px 8px;
   background: var(--face);
   border: 2px solid var(--texto);
-  box-shadow: var(--relevo-alto), 4px 4px 0 var(--sombra-preco);
+  box-shadow: var(--relevo-alto);
 }
 
 .min-icon:active {
@@ -618,9 +325,8 @@ html[data-crt="on"] .crt-overlay {
   position: absolute;
   pointer-events: auto;
   display: none;
-  max-width: calc(100vw - 24px);
-  max-height: calc(100vh - 156px);
-  box-shadow: var(--relevo-alto), 8px 8px 0 var(--sombra-preco);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 108px);
 }
 
 .os-window.is-open {
@@ -629,10 +335,10 @@ html[data-crt="on"] .crt-overlay {
 }
 
 .os-window.is-maximized {
-  left: 8px !important;
-  top: 8px !important;
-  width: calc(100vw - 16px) !important;
-  height: calc(100vh - 154px) !important;
+  left: 12px !important;
+  top: 12px !important;
+  width: calc(100vw - 24px) !important;
+  height: calc(100vh - 100px) !important;
   max-width: none;
   max-height: none;
 }
@@ -658,10 +364,10 @@ html[data-crt="on"] .crt-overlay {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 14px 16px;
+  padding: 18px 20px;
 }
 
-/* Animação Win 3.1 de contorno crescendo ao abrir */
+/* Animação Win 3.1 de contorno ao abrir */
 .win-zoom-rect {
   position: absolute;
   z-index: 880;
@@ -672,15 +378,13 @@ html[data-crt="on"] .crt-overlay {
   transition: left 120ms steps(4), top 120ms steps(4), width 120ms steps(4), height 120ms steps(4);
 }
 
-/* ---------- Conteúdo das Janelas ---------- */
-
-/* 1. Janela Principal (Jogar) */
+/* ---------- 1. Janela Principal (Perfeitamente Seguro) ---------- */
 .play-top {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  gap: 18px;
+  gap: 24px;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .logo-trigger {
@@ -707,43 +411,34 @@ html[data-lang="en"] .logo-sprite {
   background-image: url("assets/marca/logo-en.png");
 }
 
-.logo-flavor-tip {
-  display: block;
-  margin-top: 4px;
-  text-align: center;
-  line-height: 24px;
+.play-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .play-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .play-actions .sis-botao {
-  min-width: 112px;
-  padding: 6px 14px;
+  min-width: 124px;
+  padding: 6px 16px;
 }
 
-.play-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+.play-foot {
+  padding: 4px 10px;
+  white-space: normal;
 }
 
-.play-shortcuts .sis-botao {
-  min-width: 0;
-  min-height: 36px;
-  padding: 2px 12px;
-}
-
-/* 2. Janela Galeria */
+/* ---------- 2. Galeria ---------- */
 .gallery-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 268px;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 14px;
   align-items: start;
 }
 
@@ -759,20 +454,18 @@ html[data-lang="en"] .logo-sprite {
   display: block;
 }
 
-.gallery-caption-bar {
+.gallery-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   padding: 8px 10px;
   background: var(--face);
   border-top: 2px solid var(--texto);
-  box-shadow: inset 0 2px 0 var(--relevo-claro);
 }
 
 .gallery-list {
-  max-height: 368px;
+  max-height: 360px;
   overflow-y: auto;
 }
 
@@ -786,27 +479,15 @@ html[data-lang="en"] .logo-sprite {
 }
 
 .gallery-item-btn {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 8px;
+  display: flex;
   align-items: center;
+  gap: 8px;
   width: 100%;
-  padding: 5px 6px;
+  padding: 6px 8px;
   border: 0;
   background: transparent;
   color: inherit;
   text-align: left;
-}
-
-.gallery-item-btn img {
-  width: 64px;
-  height: 36px;
-  object-fit: cover;
-  border: 2px solid var(--texto);
-}
-
-.gallery-item-btn span {
-  line-height: 22px;
 }
 
 .gallery-list li[aria-selected="true"] .gallery-item-btn {
@@ -814,35 +495,36 @@ html[data-lang="en"] .logo-sprite {
   color: var(--sobre-titulo);
 }
 
-/* 3. Catálogo de Espécies */
+/* ---------- 3. Espécies ---------- */
 .tabs-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .tabs-row .sis-botao {
-  min-width: 118px;
+  min-width: 112px;
   min-height: 38px;
-  padding: 4px 12px;
+  padding: 4px 14px;
 }
 
 .catalog-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 356px;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
   align-items: start;
 }
 
 .dino-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   background: var(--campo);
   border: 2px solid var(--texto);
-  padding: 8px;
-  min-height: 344px;
+  padding: 10px;
+  max-height: 368px;
+  overflow-y: auto;
   align-content: start;
 }
 
@@ -875,19 +557,12 @@ html[data-lang="en"] .logo-sprite {
 }
 
 .dino-card img {
-  width: 112px;
-  height: 94px;
+  width: 108px;
+  height: 90px;
   object-fit: contain;
 }
 
 .dino-name {
-  font-weight: 700;
-  line-height: 22px;
-  word-break: normal;
-}
-
-.dino-price-mini {
-  color: var(--dinheiro-cai);
   font-weight: 700;
   line-height: 22px;
 }
@@ -900,7 +575,7 @@ html[data-lang="en"] .logo-sprite {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 344px;
+  min-height: 332px;
 }
 
 .dino-sheet-top {
@@ -910,8 +585,8 @@ html[data-lang="en"] .logo-sprite {
 }
 
 .dino-sheet-portrait {
-  width: 112px;
-  height: 94px;
+  width: 104px;
+  height: 88px;
   background: var(--campo);
   border: 2px solid var(--texto);
   box-shadow: var(--relevo-baixo);
@@ -922,8 +597,8 @@ html[data-lang="en"] .logo-sprite {
 }
 
 .dino-sheet-portrait img {
-  width: 112px;
-  height: 94px;
+  width: 104px;
+  height: 88px;
 }
 
 .dino-sheet-about {
@@ -940,17 +615,7 @@ html[data-lang="en"] .logo-sprite {
   gap: 10px;
 }
 
-.ptero-note {
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  background: var(--popup);
-  border: 2px solid var(--texto);
-}
-
-/* Listas com fio cinza (regra SIS 1993) */
+/* Lista com fio cinza (regra SIS 1993) */
 .sis-wire-list {
   list-style: none;
   margin: 0;
@@ -964,19 +629,12 @@ html[data-lang="en"] .logo-sprite {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 5px 10px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--relevo-escuro);
 }
 
 .sis-wire-list li:last-child {
   border-bottom: 0;
-}
-
-.wire-row-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  flex: 1;
 }
 
 .wire-row-val {
@@ -989,7 +647,7 @@ html[data-lang="en"] .logo-sprite {
   display: inline-block;
   width: 10px;
   height: 10px;
-  margin-top: 8px;
+  margin-top: 9px;
   flex: none;
   border: 2px solid var(--texto);
   background: var(--titulo);
@@ -999,68 +657,60 @@ html[data-lang="en"] .logo-sprite {
   background: var(--erro);
 }
 
-.sis-dot.is-warn {
-  background: var(--aviso);
-}
-
-/* 4. O Parque (abas internas) */
-.pillar-panel {
+/* ---------- 4. O Jogo (Abas + Mini-Placa Interativa) ---------- */
+.sign-inline {
+  margin-top: 12px;
+  background: #14141c;
+  color: #fce300;
+  border: 4px solid #000000;
+  padding: 8px 14px;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
-.pillar-thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.sign-label {
+  font-family: var(--font-placa);
+  font-size: 22px;
+  line-height: 22px;
+  color: #f7d154;
 }
 
-.pillar-thumb {
-  width: 68px;
-  height: 58px;
-  background: var(--campo);
-  border: 2px solid var(--texto);
-  box-shadow: var(--relevo-baixo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px;
+.sign-count {
+  font-family: var(--font-placa);
+  font-size: 38px;
+  line-height: 36px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 5. Crises & Atrações */
-.rides-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.ride-box {
-  background: var(--campo);
-  border: 2px solid var(--texto);
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.tag-err {
+.sign-count.is-zero {
   color: var(--erro);
+}
+
+.sign-filed {
+  font-family: var(--font-sis);
+  background: var(--erro);
+  color: #ffffff;
   font-weight: 700;
+  padding: 0 8px;
+  border: 2px solid #000000;
+  display: none;
 }
 
-.choice-demo {
-  padding: 10px 12px;
-  background: var(--face);
-  border: 2px solid var(--texto);
-  box-shadow: var(--relevo-baixo);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.sign-filed.visible {
+  display: inline-block;
 }
 
-/* 6. Devlog & Demo */
+.sis .sign-mini-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 2px 12px;
+  color: var(--texto);
+}
+
 .devlog-entry {
   background: var(--campo);
   border: 2px solid var(--texto);
@@ -1071,7 +721,6 @@ html[data-lang="en"] .logo-sprite {
 .devlog-entry-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
   font-weight: 700;
   border-bottom: 1px solid var(--relevo-escuro);
   padding-bottom: 4px;
@@ -1083,11 +732,11 @@ html[data-lang="en"] .logo-sprite {
   padding-left: 24px;
 }
 
-/* 7. Apoiar & Redes */
+/* ---------- 5. Apoiar & Sobre ---------- */
 .support-top {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px;
+  gap: 16px;
   align-items: center;
   margin-bottom: 14px;
 }
@@ -1096,6 +745,7 @@ html[data-lang="en"] .logo-sprite {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  margin-bottom: 14px;
 }
 
 .social-grid .sis-botao {
@@ -1105,50 +755,41 @@ html[data-lang="en"] .logo-sprite {
   padding: 6px 12px;
 }
 
-/* 8. Sobre */
-.about-grid {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-}
-
 .sis a.felipe-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
   color: var(--texto);
-  margin-top: 8px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   background: var(--campo);
   border: 2px solid var(--texto);
 }
 
 .felipe-placa {
   display: block;
-  width: 88px;
-  height: 78px;
-  background: url("assets/marca/placa-felipe.png") 0 0 / 176px 78px no-repeat;
+  width: 66px;
+  height: 58px;
+  background: url("assets/marca/placa-felipe.png") 0 0 / 132px 58px no-repeat;
   image-rendering: pixelated;
   flex: none;
 }
 
 .sis a.felipe-brand:hover .felipe-placa {
-  background-position: -88px 0;
+  background-position: -66px 0;
 }
 
 .felipe-wordmark {
   font-family: var(--font-letreiro);
-  font-size: 28px;
-  line-height: 28px;
+  font-size: 24px;
+  line-height: 24px;
   font-weight: 900;
 }
 
-/* ---------- Hélio Persistente (Canto Inferior Direito, acima da barra) ---------- */
+/* ---------- Hélio Discreto no Canto Inferior Direito ---------- */
 .helio-dock {
   position: fixed;
-  right: 14px;
+  right: 20px;
   bottom: 44px;
   z-index: 620;
   display: flex;
@@ -1156,41 +797,17 @@ html[data-lang="en"] .logo-sprite {
   align-items: flex-end;
   gap: 8px;
   pointer-events: none;
-  transition: transform 160ms steps(4);
-}
-
-.helio-dock.is-peeking {
-  transform: translateY(84px);
-}
-
-.helio-dock.is-peeking .helio-bubble {
-  display: none;
-}
-
-.helio-avatar-btn {
-  pointer-events: auto;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  width: 118px;
-  height: 122px;
-  flex: none;
-}
-
-.helio-avatar-btn img {
-  width: 118px;
-  height: 122px;
-}
-
-.helio-avatar-btn:active img {
-  transform: translateY(4px);
 }
 
 .helio-bubble {
   pointer-events: auto;
-  width: 316px;
+  width: 324px;
   max-width: calc(100vw - 32px);
-  margin-bottom: 0;
+  display: none;
+}
+
+.helio-dock.is-talking .helio-bubble {
+  display: block;
 }
 
 .helio-bubble-head {
@@ -1212,73 +829,48 @@ html[data-lang="en"] .logo-sprite {
   line-height: 20px;
 }
 
-.helio-dismiss:active {
-  box-shadow: var(--relevo-baixo);
-}
-
 .helio-bubble p {
-  min-height: 76px;
+  min-height: 56px;
 }
 
 .helio-bubble .sis-opcoes .sis-botao {
   min-width: 0;
-  min-height: 36px;
+  min-height: 34px;
   padding: 2px 12px;
 }
 
-/* ---------- Barra de Ferramentas SIS 1993 na Base ---------- */
-.bottom-dock-wrap {
-  position: fixed;
-  left: 50%;
-  bottom: 48px;
-  transform: translateX(-50%);
-  z-index: 650;
-  max-width: calc(100vw - 24px);
-}
-
-.bottom-dock {
-  display: inline-flex;
-  align-items: center;
-  background: var(--face);
-  border: 2px solid var(--texto);
-  box-shadow: var(--relevo-alto), 6px 6px 0 var(--sombra-preco);
-  padding: 4px 6px;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.dock-group {
-  display: inline-flex;
-  align-items: center;
-}
-
-.dock-group .sis-botao + .sis-botao {
-  margin-left: -2px;
-}
-
-.dock-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 10px;
-}
-
-.dock-btn img {
-  width: 30px;
-  height: 30px;
-}
-
-.dock-btn.icon-only {
-  width: 44px;
+.helio-avatar-btn {
+  pointer-events: auto;
+  border: 0;
   padding: 0;
-  justify-content: center;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
-.dock-btn.crate-tool[aria-pressed="true"] {
-  background: var(--aviso);
-  box-shadow: var(--relevo-baixo);
+.helio-avatar-btn img {
+  width: 96px;
+  height: 100px;
+}
+
+.helio-avatar-btn:active img {
+  transform: translateY(4px);
+}
+
+.helio-tag {
+  background: var(--campo);
+  color: var(--texto);
+  border: 2px solid var(--texto);
+  padding: 0 8px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.helio-avatar-btn:hover .helio-tag {
+  background: var(--titulo);
+  color: var(--sobre-titulo);
 }
 
 /* ---------- Linha de Estado Fixa ---------- */
@@ -1304,12 +896,12 @@ html[data-lang="en"] .logo-sprite {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Modal Lightbox ---------- */
+/* ---------- Lightbox ---------- */
 .sis-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 960;
-  background: rgba(0, 0, 0, 0.52);
+  background: rgba(0, 0, 0, 0.55);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1321,10 +913,8 @@ html[data-lang="en"] .logo-sprite {
 }
 
 .sis-modal-backdrop .sis-janela {
-  max-width: min(980px, 100%);
+  max-width: min(960px, 100%);
   max-height: 90vh;
-  display: flex;
-  flex-direction: column;
 }
 
 .lightbox-img {
@@ -1335,27 +925,58 @@ html[data-lang="en"] .logo-sprite {
   background: #14141c;
 }
 
-/* ---------- Responsivo (Tablet & Celular) ---------- */
-@media (max-width: 960px) {
-  .desktop-icons,
-  .hud-top-right,
-  .map-pin,
-  .minimized-tray {
-    display: none;
-  }
-
-  .hud-top-left {
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .desktop-icons {
+    top: auto;
     left: 8px;
     right: 8px;
-    top: 8px;
-    justify-content: space-between;
+    bottom: 8px;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 4px;
+    background: var(--face);
+    border: 2px solid var(--texto);
+    box-shadow: var(--relevo-alto);
+    padding: 4px;
+  }
+
+  .desk-icon {
+    width: auto;
+    flex: 1;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .desk-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .desk-icon-box img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .desk-icon-label {
+    font-size: 16.5px;
+    line-height: 18px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+  }
+
+  .minimized-tray,
+  .helio-dock,
+  .status-pill {
+    display: none;
   }
 
   .os-window.is-open {
     left: 8px !important;
-    top: 64px !important;
+    top: 8px !important;
     width: calc(100vw - 16px) !important;
-    height: calc(100vh - 208px) !important;
+    height: calc(100vh - 168px) !important;
     max-width: none;
     max-height: none;
   }
@@ -1363,9 +984,7 @@ html[data-lang="en"] .logo-sprite {
   .play-top,
   .gallery-layout,
   .catalog-wrap,
-  .rides-grid,
-  .support-top,
-  .about-grid {
+  .support-top {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1376,49 +995,6 @@ html[data-lang="en"] .logo-sprite {
   .dino-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: 0;
-  }
-
-  .helio-dock {
-    right: 8px;
-    bottom: 100px;
-    transform: translateY(96px);
-  }
-
-  .helio-dock:not(.is-peeking) {
-    transform: translateY(0);
-  }
-
-  .helio-avatar-btn,
-  .helio-avatar-btn img {
-    width: 84px;
-    height: 88px;
-  }
-
-  .helio-bubble {
-    width: calc(100vw - 116px);
-    max-width: 320px;
-  }
-
-  .bottom-dock-wrap {
-    bottom: 42px;
-    left: 6px;
-    right: 6px;
-    transform: none;
-    max-width: none;
-  }
-
-  .bottom-dock {
-    width: 100%;
-  }
-
-  .dock-btn span {
-    display: none;
-  }
-
-  .top-tool-btn .tool-label,
-  .flag-btn span,
-  .status-pill {
-    display: none;
   }
 }
 
@@ -1436,28 +1012,12 @@ html[data-lang="en"] .logo-sprite {
     padding: 4px 6px;
   }
 
-  .sis-menus details:nth-child(2),
-  .sis-menus details:nth-child(4) {
+  .sis-menus details:nth-child(2) {
     display: none;
   }
 
-  .top-tool-btn {
-    padding: 0 6px;
-  }
-
-  .flag-btn {
-    min-width: 40px;
-    padding: 0 4px;
-  }
-
-  .flag-btn i {
-    width: 30px;
-    height: 20px;
-    background-size: 60px 20px;
-  }
-
-  .flag-btn[data-lang="en"] i {
-    background-position: -30px 0;
+  .flag-btn span {
+    display: none;
   }
 
   .social-grid {
@@ -1466,11 +1026,7 @@ html[data-lang="en"] .logo-sprite {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crate-drop,
-  .ground-wave,
-  .floating-price,
   .win-zoom-rect {
-    animation: none !important;
     transition: none !important;
   }
 }
