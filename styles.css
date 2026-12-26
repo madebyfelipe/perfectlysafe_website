@@ -824,11 +824,23 @@ html[data-lang="en"] .logo-sprite {
   gap: 10px;
 }
 
-.support-layout {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
+.kofi-banner-link {
+  display: block;
+  border: 2px solid var(--texto);
+  box-shadow: var(--relevo-botao);
+  background: var(--campo);
+  padding: 4px;
+}
+
+.kofi-banner-link:active {
+  box-shadow: var(--relevo-baixo);
+}
+
+.kofi-banner-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
 }
 
 .social-links {

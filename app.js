@@ -486,6 +486,11 @@
     document.querySelectorAll("[data-check-lang]").forEach((el) => { el.innerHTML = el.dataset.checkLang === lang ? "&#x2713;" : ""; });
     document.getElementById("link-itch-hero").href = LINKS.itch[lang];
     document.getElementById("link-itch-social").href = LINKS.itch[lang];
+    const kofiImg = document.getElementById("kofi-banner-img");
+    if (kofiImg) {
+      kofiImg.src = lang === "en" ? "assets/marca/kofi-en.gif" : "assets/marca/kofi-pt.gif";
+      kofiImg.alt = lang === "en" ? "Buy Hélio an ice cream — Tip on Ko-fi" : "Compre um sorvete pro Hélio — Apoiar no Ko-fi";
+    }
     document.getElementById("theme-quick-label").textContent = t("theme_short_" + theme);
     renderFlavorTip();
     renderSign();
