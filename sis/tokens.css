@@ -1,0 +1,195 @@
+﻿/* SIS 1993: design system do Perfeitamente Seguro â€” generated from tokens.json */
+:root, [data-theme="padrao"] {
+  --face: #c0c0c0; /* Corpo de janela, barra, botÃ£o e linha de estado. Texto em cima Ã© sempre `texto`. */
+  --campo: #ffffff; /* Onde se lÃª ou se escolhe: lista, menu, campo, janela inativa. */
+  --texto: #000000; /* Texto e toda linha de contorno. 11,5:1 sobre `face` no esquema PadrÃ£o. */
+  --relevo-claro: #ffffff; /* Borda de cima e da esquerda do que estÃ¡ saltado. */
+  --relevo-escuro: #808080; /* Borda de baixo e da direita do que estÃ¡ saltado; sombra do balÃ£o. Como texto, sÃ³ em item desabilitado: 2,2:1 sobre `face`, abaixo do mÃ­nimo de propÃ³sito, igual ao original. */
+  --ligado: #dcdcdc; /* Fundo do botÃ£o que ficou ligado, como a ferramenta em uso. */
+  --titulo: #000080; /* Barra de tÃ­tulo da janela ativa e item selecionado. Nada mais usa esta cor. */
+  --sobre-titulo: #ffffff; /* Texto sobre `titulo`. Pior caso 6,6:1, no esquema Lanchonete. */
+  --popup: #ffffff; /* BalÃ£o do HÃ©lio e dica do mouse. */
+  --mesa: #008080; /* Fundo atrÃ¡s das janelas quando nÃ£o hÃ¡ parque. NÃ£o recebe texto. */
+  --aviso: #ffff00; /* Pino que pede atenÃ§Ã£o, com Ã­cone preto. Nunca como texto. */
+  --erro: #e61e3c; /* Problema de verdade. Vermelho da placa do Felipe. Texto branco em negrito por cima: 4,55:1. */
+  --dinheiro-sobe: #000080; /* Caixa aumentando. Fixo nos trÃªs esquemas. */
+  --dinheiro-cai: #800000; /* Caixa diminuindo e etiqueta de preÃ§o. Fixo nos trÃªs esquemas, mÃ­nimo de 6:1. */
+  --sombra-preco: #00000073; /* Sombra da etiqueta de preÃ§o sobre o mapa. Ã‰ a Ãºnica transparÃªncia do sistema. */
+  --mundo-01: #1f3d2b; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-02: #2f5a35; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-03: #4a7a3c; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-04: #74a048; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-05: #a9c65e; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-06: #143634; /* Toldo verde-Ã¡gua e beira de lago. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-07: #1f544c; /* Toldo verde-Ã¡gua e beira de lago. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-08: #35786a; /* Toldo verde-Ã¡gua e beira de lago. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-09: #62a58c; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-10: #3a2620; /* Toldo, telhado e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-11: #5e3d2c; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-12: #8a5c3c; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-13: #b98658; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-14: #dcb684; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-15: #5f9440; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-16: #4c4f57; /* Pedra, cimento e sombra neutra. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-17: #777a7d; /* Pedra, cimento e sombra neutra. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-18: #a7a69f; /* Pedra, cimento e sombra neutra. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-19: #d4cfc0; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-20: #f2e6c9; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-21: #fff8e6; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-22: #e8d3a2; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-23: #6d1f2a; /* Toldo, telhado e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-24: #a8323a; /* Toldo, telhado e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-25: #d9533f; /* Toldo, telhado e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-26: #f08a5d; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-27: #c9731f; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-28: #eba52e; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-29: #f7d154; /* Areia, palha e luz de poste. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-30: #fbeb9b; /* Areia, palha e luz de poste. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-31: #1c2f4d; /* Ãgua e noite. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-32: #2a5478; /* Ãgua e noite. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-33: #3f86a6; /* Toldo verde-Ã¡gua e beira de lago. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-34: #71bccb; /* Toldo verde-Ã¡gua e beira de lago. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-35: #b4e3e0; /* Toldo verde-Ã¡gua e beira de lago. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-36: #4b2a55; /* CÃ©u da noite e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-37: #84467f; /* CÃ©u da noite e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-38: #c5729a; /* CÃ©u da noite e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-39: #f0aebd; /* Toldo, telhado e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-40: #8cb84f; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-41: #e61e3c; /* Toldo, telhado e flor. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-42: #c98f69; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-43: #eec19c; /* Terra, madeira, pele e couro. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-44: #14141c; /* Ãgua e noite. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-45: #26242f; /* Ãgua e noite. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-46: #2e8f5b; /* Grama, folha e mata. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-47: #3b5bb5; /* Ãgua e noite. Cor do mapa: a interface nÃ£o usa. */
+  --mundo-48: #ffffff; /* Pedra, cimento e sombra neutra. Cor do mapa: a interface nÃ£o usa. */
+  --relevo-alto: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080; /* Janela, barra, pino: o que estÃ¡ saltado. */
+  --relevo-baixo: inset 2px 2px 0 #808080, inset -2px -2px 0 #ffffff; /* Linha de estado, painel de nÃºmeros e botÃ£o apertado. */
+  --relevo-botao: inset 4px 4px 0 #ffffff, inset -4px -4px 0 #808080; /* BotÃ£o parado. O dobro do relevo da janela. */
+  --sombra-popup: 8px 8px 0 #808080; /* Menu, balÃ£o e dica. Sombra dura, sem desfoque. */
+}
+[data-theme="sorveteria"] {
+  --face: #f0c0d0;
+  --campo: #ffffff;
+  --relevo-claro: #ffffff;
+  --relevo-escuro: #a06080;
+  --ligado: #fce4ec;
+  --titulo: #800040;
+  --popup: #fffbe8;
+  --mesa: #a8d8d0;
+  --relevo-alto: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #a06080;
+  --relevo-baixo: inset 2px 2px 0 #a06080, inset -2px -2px 0 #ffffff;
+  --relevo-botao: inset 4px 4px 0 #ffffff, inset -4px -4px 0 #a06080;
+  --sombra-popup: 8px 8px 0 #a06080;
+}
+[data-theme="lanchonete"] {
+  --face: #f7d154;
+  --campo: #ffffff;
+  --relevo-claro: #ffffff;
+  --relevo-escuro: #a07820;
+  --ligado: #ffeca8;
+  --titulo: #a8323a;
+  --popup: #ffffff;
+  --mesa: #800000;
+  --relevo-alto: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #a07820;
+  --relevo-baixo: inset 2px 2px 0 #a07820, inset -2px -2px 0 #ffffff;
+  --relevo-botao: inset 4px 4px 0 #ffffff, inset -4px -4px 0 #a07820;
+  --sombra-popup: 8px 8px 0 #a07820;
+}
+:root {
+  --pixel: 2px; /* Um pixel da arte. Toda medida Ã© mÃºltipla dele. */
+  --vao-1: 4px; /* Entre a borda preta e a linha interna da janela. */
+  --vao-2: 6px; /* Margem de cima e de baixo de barra e linha de estado. */
+  --vao-3: 12px; /* Entre botÃµes de um diÃ¡logo e entre Ã­cone e texto. */
+  --margem-janela: 14px; /* Do conteÃºdo atÃ© a borda da janela. */
+  --linha: 28px; /* Altura de linha do texto. */
+  --altura-titulo: 34px; /* Barra de tÃ­tulo. */
+  --altura-botao: 44px; /* BotÃ£o da barra e de diÃ¡logo no computador. */
+  --alvo-dedo: 92px; /* BotÃ£o no celular. A arte tem 46 px. */
+  --canto: 0px; /* Todo canto Ã© reto. O botÃ£o perde um pixel em cada ponta, e isso Ã© corte, nÃ£o curva. */
+  --tempo-janela: 120ms; /* Contorno crescendo antes de a janela aparecer. */
+  --tempo-aperto: 130ms; /* BotÃ£o fica afundado depois do clique. */
+  --tempo-letra: 22ms; /* Cada letra na fala do HÃ©lio. */
+  --tempo-queda: 420ms; /* PeÃ§a ou caixa caindo no mapa. */
+  --tempo-etiqueta: 1400ms; /* Etiqueta de preÃ§o balanÃ§ando antes de subir. */
+  --font-sis: "Sis Sans", "MS Sans Serif", Arial, sans-serif;
+  --font-letreiro: "Inter Tight", "Arial Black", sans-serif;
+  --font-placa: "Jersey 15", "Sis Sans", sans-serif;
+  --text-corpo: 400 22px/28px var(--font-sis); /* Todo texto da interface. 11 px da arte, dobrados. */
+  --text-titulo-janela: 700 22px/34px var(--font-sis); /* Barra de tÃ­tulo, nÃºmeros do parque e etiqueta de preÃ§o. */
+  --text-corpo-celular: 400 33px/42px var(--font-sis); /* Celular com tela de densidade 3: 11 px da arte, triplicados. */
+  --text-destaque: 700 44px/48px var(--font-sis); /* Capa e material fora do jogo. Sempre mÃºltiplo de 11. */
+  --text-assinatura: 900 64px/64px var(--font-letreiro); /* SÃ³ na abertura, sobre #e61e3c ou #0a0d14. */
+  --text-placa-do-parque: 400 48px/48px var(--font-placa); /* Placa, caixa e letreiro que existem dentro do mapa, em 3D. */
+}
+.corpo {
+  font-family: var(--font-sis);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.titulo-janela {
+  font-family: var(--font-sis);
+  font-size: 22px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.corpo-celular {
+  font-family: var(--font-sis);
+  font-size: 33px;
+  line-height: 42px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.destaque {
+  font-family: var(--font-sis);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.assinatura {
+  font-family: var(--font-letreiro);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.placa-do-parque {
+  font-family: var(--font-placa);
+  font-size: 48px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Sis Sans";
+  src: url("../fonts/SisSans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sis Sans";
+  src: url("../fonts/SisSans-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/InterTight-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jersey 15";
+  src: url("../fonts/Jersey15-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
