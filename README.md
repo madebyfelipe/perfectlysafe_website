@@ -1,14 +1,13 @@
 # Perfeitamente Seguro / Perfectly Safe — Website
 
-Página oficial do jogo **Perfeitamente Seguro** (*Perfectly Safe*), construída sobre o design system **SIS 1993** como uma área de trabalho interativa estilo Windows 3.1 rodando sobre o parque de dinossauros.
+Página oficial do jogo **Perfeitamente Seguro** (*Perfectly Safe*), construída sobre o design system **SIS 1993** em português (PT-BR) e inglês (EN).
 
 ## Destaques
 
-- **Área de trabalho SIS 1993 / Windows 3.1 completa:** janelas arrastáveis pelo contorno oco, foco ativo/inativo, animação de abertura em zoom, minimizar em ícones na área de trabalho, cascata, lado a lado e barra de menus superior.
-- **Bilíngue (PT-BR e EN):** bandeiras na barra superior e menu `Idioma / Language`, sincronizado com `localStorage` (`ps-lingua`).
-- **3 esquemas de cores oficiais:** Padrão, Sorveteria e Lanchonete (teclas `1`, `2`, `3`), além de modo Dia/Noite (`D`/`N`), tela de tubo CRT (`T`) e sons reais extraídos do jogo (`M`).
-- **Interações do parque:** solte caixas de dinossauros no gramado com onda no chão e etiqueta de preço, clique nos pinos do mapa, troque os 5 sabores de sorvete no logo, interaja com a placa **HORAS SEM ACIDENTE** (`Registrar` / `Arquivar`) e converse com o **Hélio**.
-- **Catálogo interativo + Galeria:** todas as 13 espécies compráveis + pterossauro, 9 capturas reais da demo `v0.4.5`, 4 atrações, 7 crises, checklist da demo e Devlog.
+- **Hero sobre o parque vivo:** janela arrastável pelo contorno (`SIS.arrasta`), logo clicável com os 5 sabores de sorvete, Hélio interativo com falas oficiais (`SIS.fala`), placa **HORAS SEM ACIDENTE** (`Registrar` / `Arquivar`) e barra de ferramentas SIS 1993 com alternância Dia/Noite.
+- **Bilíngue (PT-BR e EN):** bandeiras pixeladas na barra superior e menu `Idioma / Language`, sincronizado com `localStorage` (`ps-lingua`).
+- **3 esquemas de cores oficiais:** Padrão, Sorveteria e Lanchonete (teclas `1`, `2`, `3`), modo Dia/Noite (`D`/`N`), tela de tubo CRT (`T`) e sons reais extraídos do jogo (`M`).
+- **Conteúdo direto e enxuto:** galeria com 8 capturas reais e lightbox, 4 pilares visuais do jogo, catálogo interativo das 13 espécies compráveis + pterossauro, resumo da demo `v0.4.5`, últimas versões do devlog, Ko-fi e links oficiais.
 
 ## Como rodar localmente
 
@@ -19,12 +18,3 @@ python -m http.server 8093
 ```
 
 Acesse `http://127.0.0.1:8093/`.
-
-## Links
-
-- Jogar no navegador: https://perfectlysafe.madebyfelipe.com.br/
-- Devlog: https://perfectlysafe.madebyfelipe.com.br/devlog/
-- itch.io (PT): https://aragxmi.itch.io/perfeitamente-seguro
-- itch.io (EN): https://aragxmi.itch.io/perfectly-safe
-- Roadmap: https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap
-- Ko-fi: https://ko-fi.com/perfeitamenteseguro

@@ -1,4 +1,4 @@
-/* Perfeitamente Seguro / Perfectly Safe — Desktop SIS 1993 (Windows 3.1) */
+/* Home — Perfeitamente Seguro / Perfectly Safe (SIS 1993) */
 (function () {
   "use strict";
 
@@ -16,164 +16,213 @@
     felipe: "https://madebyfelipe.com.br"
   };
 
+  const FLAVORS = {
+    pt: ["morango", "baunilha", "chocolate", "menta", "uva"],
+    en: ["strawberry", "vanilla", "chocolate", "mint", "grape"]
+  };
+
   const I18N = {
     pt: {
-      page_title: "Perfeitamente Seguro — SIS 1993",
+      page_title: "Perfeitamente Seguro — Parque de Dinossauros",
       win_title: "Perfeitamente Seguro — v0.4.5",
       logo_alt: "Perfeitamente Seguro",
+      flavor_prefix: "Sorvete: ",
       menu_park: "<u>P</u>arque",
-      menu_windows: "<u>J</u>anelas",
       menu_view: "<u>V</u>er",
+      menu_lang: "<u>I</u>dioma",
       menu_help: "<u>A</u>juda",
       menu_play: "Jogar no navegador",
       menu_itch: "Abrir no itch.io",
-      menu_devlog: "Devlog completo",
+      menu_devlog: "Devlog (v0.4.5)",
       menu_roadmap: "Roadmap no Trello",
       menu_kofi: "Apoiar no Ko-fi...",
-      menu_about: "Sobre e links...",
-      wm_cascade: "Cascata",
-      wm_tile: "Lado a lado",
-      wm_close_all: "Fechar todas",
-      wt_play: "Perfeitamente Seguro",
-      wt_gallery: "Galeria",
-      wt_catalog: "Espécies",
-      wt_game: "O Jogo",
-      wt_support: "Apoiar",
-      di_play: "Jogar",
-      di_gallery: "Galeria",
-      di_catalog: "Espécies",
-      di_game: "O Jogo",
-      di_support: "Apoiar",
-      wall_win31: "Fundo: Prata (Win 3.1)",
-      wall_teal: "Fundo: Verde-azulado (1993)",
-      wall_trama: "Fundo: Trama 3.1",
-      wall_park_day: "Fundo: Parque (dia)",
-      wall_park_night: "Fundo: Parque (noite)",
+      menu_about: "Sobre o Perfeitamente Seguro...",
       theme_padrao: "Cores: Padrão",
       theme_sorveteria: "Cores: Sorveteria",
       theme_lanchonete: "Cores: Lanchonete",
+      theme_short_padrao: "Padrão",
+      theme_short_sorveteria: "Sorveteria",
+      theme_short_lanchonete: "Lanchonete",
+      time_day: "Parque de dia",
+      time_night: "Parque à noite",
       view_crt: "Tela de tubo (CRT)",
       view_sound: "Sons",
-      hero_tagline: "Parque de dinossauros aberto ao público.",
-      hero_desc: "Você constrói os cercados, compra os bichos e escolhe onde cada caixa cai. O Hélio cuida da papelada.",
+      hud_demo: "Demo v0.4.5",
+      hud_species: "14 espécies",
+      hud_levels: "8 níveis",
+      hud_crises: "7 crises",
+      sign_label: "HORAS SEM ACIDENTE",
+      sign_log: "Registrar",
+      sign_file: "Arquivar",
+      filed_label: (n) => `Gaveta: ${n}`,
+      hero_tagline: "Tycoon de parque de dinossauros — com dentes.",
+      hero_desc: "Construa os cercados, escolha onde cada caixa cai e tente manter os visitantes pagantes. De preferência, inteiros.",
       cta_play: "Jogar agora",
-      hero_platforms: "Demo gratuita no navegador (PC e celular) · 14 espécies · 8 níveis · Português e English",
+      hero_platforms: "Demo gratuita no navegador (PC e celular) · Português e English · Sem conta",
+      helio_next: "Outro recado",
+      helio_safety: "E as cercas?",
+      dock_gallery: "Galeria",
+      dock_park: "O parque",
+      dock_species: "Espécies",
+      dock_news: "Demo",
+      dock_support: "Apoiar",
+      sec_gallery: "Galeria",
       gal_expand: "Ampliar",
-      cat_herb: "Herbívoros",
-      cat_carn: "Carnívoros",
-      cat_aqua: "Aquáticos",
+      p1_title: "Construa do seu jeito",
+      p1_desc: "Cercados de madeira, aço ou concreto, tanques aquáticos, mirantes, 4 atrações e decoração direto sobre a calçada.",
+      p2_title: "Cuide dos bichos (e do caixa)",
+      p2_desc: "Cada espécie chega numa caixa FRÁGIL e tem dieta, espaço e humor próprios. Dinossauro entediado testa a cerca.",
+      p3_title: "Visitante feliz gasta mais",
+      p3_desc: "Venda ingressos, sorvete e balões, ilumine as noites e acerte a fila. Quem sai correndo vira manchete no jornal diário.",
+      p4_title: "Crises, equipe e papelada",
+      p4_desc: "Fugas, apagões e portões abertos pela TI. Contrate equipe do nível 1 ao 7 e decida: registrar o acidente ou arquivar na gaveta.",
+      sec_catalog: "Catálogo de espécies",
+      cat_herb: "Herbívoros (7)",
+      cat_carn: "Carnívoros (3)",
+      cat_aqua: "Aquáticos (3)",
       group_herb: "Herbívoro",
       group_carn: "Carnívoro",
       group_aqua: "Aquático",
       ds_fence: "Cerca",
       ds_area: "Espaço",
       ds_appeal: "Atrai",
-      gtab_demo: "Na demo",
-      gtab_crises: "Crises",
-      gtab_devlog: "Novidades",
+      ptero_note: "14ª espécie fora do catálogo: o pterossauro não consta no inventário, rouba sorvete e às vezes carrega um visitante.",
+      sec_demo: "Na demo gratuita (v0.4.5)",
       cta_roadmap: "Roadmap no Trello",
+      sec_devlog: "Últimas versões",
       cta_all_devlog: "Devlog completo",
-      sign_label: "HORAS SEM ACIDENTE",
-      sign_log: "Registrar",
-      sign_file: "Arquivar",
-      filed_label: (n) => `Gaveta: ${n}`,
-      support_desc: "A demo é gratuita. Se você se divertiu, pode pagar um sorvete pro Hélio no Ko-fi.",
-      cta_kofi: "Pagar sorvete no Ko-fi",
-      helio_next: "Outro recado",
+      sec_support: "Apoie o parque",
+      support_desc: "A demo é gratuita. Se você gostou, pague um sorvete pro Hélio no Ko-fi — tudo vai direto pro desenvolvimento.",
+      cta_kofi: "Sorvete pro Hélio (Ko-fi)",
+      sec_follow: "Acompanhe",
+      link_web: "Jogar no site",
+      footer_sub: "Perfeitamente Seguro · SIS 1993",
+      footer_about: "Sobre",
+      footer_top: "Topo",
+      about_title: "Sobre o Perfeitamente Seguro",
+      about_name: "Perfeitamente Seguro — v0.4.5",
+      about_text: "Tycoon de parque de dinossauros feito em Godot por Felipe Silva (Made by Felipe). Interface SIS 1993, 14 espécies e dois idiomas.",
       btn_close: "Fechar",
-      st_default: "Pronto. Arraste as janelas ou abra os ícones à esquerda.",
+      st_default: "Pronto. Clique em Jogar agora ou explore o parque.",
       st_play: "Abre a demo gratuita direto no navegador.",
       st_itch: "Abre a página do jogo no itch.io.",
-      st_devlog: "Abre todas as notas de versão (0.1.0 a 0.4.5).",
-      st_logo: "Clique no logo para trocar o sabor do sorvete.",
+      st_devlog: "Lê todas as notas de versão (0.1.0 a 0.4.5).",
+      st_roadmap: "Abre o roadmap do jogo completo no Trello.",
+      st_kofi: "Apoie pagando um sorvete pro Hélio no Ko-fi.",
+      st_cycle_theme: "Troca o esquema de cores SIS 1993 (teclas 1, 2, 3).",
+      st_day: "Mostra o parque de dia (D).",
+      st_night: "Mostra o parque à noite (N).",
       st_sound: "Liga ou desliga os sons da interface (M).",
       st_lang_pt: "Português (BR).",
       st_lang_en: "English (US).",
-      st_helio: "Clique no Hélio para conversar.",
-      st_icon_play: "Abre a janela Perfeitamente Seguro.",
-      st_icon_gallery: "Abre a galeria com 9 capturas da demo.",
-      st_icon_catalog: "Abre o catálogo com 13 espécies compráveis.",
-      st_icon_game: "Abre resumo da demo, crises e novidades.",
-      st_icon_support: "Abre Ko-fi, redes e créditos."
+      st_about: "Abre Sobre o Perfeitamente Seguro (F1).",
+      st_logo: "Clique para trocar o sabor do sorvete no logo.",
+      st_helio: "Clique no Hélio para ouvir outro recado.",
+      st_log: "Registra a ocorrência e zera a placa.",
+      st_file: "Arquiva a ocorrência na gaveta: a placa continua subindo.",
+      st_reset_win: "Devolve a janela principal para o lugar original.",
+      st_zoom: "Abre a captura em tamanho grande."
     },
     en: {
-      page_title: "Perfectly Safe — SIS 1993",
+      page_title: "Perfectly Safe — Dinosaur Park Tycoon",
       win_title: "Perfectly Safe — v0.4.5",
       logo_alt: "Perfectly Safe",
+      flavor_prefix: "Ice cream: ",
       menu_park: "<u>P</u>ark",
-      menu_windows: "<u>W</u>indow",
       menu_view: "<u>V</u>iew",
+      menu_lang: "<u>L</u>anguage",
       menu_help: "<u>H</u>elp",
       menu_play: "Play in browser",
       menu_itch: "Open on itch.io",
-      menu_devlog: "Full devlog",
+      menu_devlog: "Devlog (v0.4.5)",
       menu_roadmap: "Roadmap on Trello",
       menu_kofi: "Support on Ko-fi...",
-      menu_about: "About & links...",
-      wm_cascade: "Cascade",
-      wm_tile: "Tile",
-      wm_close_all: "Close all",
-      wt_play: "Perfectly Safe",
-      wt_gallery: "Gallery",
-      wt_catalog: "Species",
-      wt_game: "The Game",
-      wt_support: "Support",
-      di_play: "Play",
-      di_gallery: "Gallery",
-      di_catalog: "Species",
-      di_game: "The Game",
-      di_support: "Support",
-      wall_win31: "Wallpaper: Silver (Win 3.1)",
-      wall_teal: "Wallpaper: Teal (1993)",
-      wall_trama: "Wallpaper: Weave 3.1",
-      wall_park_day: "Wallpaper: Park (day)",
-      wall_park_night: "Wallpaper: Park (night)",
+      menu_about: "About Perfectly Safe...",
       theme_padrao: "Colors: Default",
       theme_sorveteria: "Colors: Ice Cream Shop",
       theme_lanchonete: "Colors: Diner",
+      theme_short_padrao: "Default",
+      theme_short_sorveteria: "Ice Cream",
+      theme_short_lanchonete: "Diner",
+      time_day: "Park by day",
+      time_night: "Park at night",
       view_crt: "CRT monitor lines",
       view_sound: "Sounds",
-      hero_tagline: "A dinosaur park open to the public.",
-      hero_desc: "Build enclosures, buy dinosaurs, and choose where each crate drops. Helio handles the paperwork.",
+      hud_demo: "Demo v0.4.5",
+      hud_species: "14 species",
+      hud_levels: "8 levels",
+      hud_crises: "7 crises",
+      sign_label: "HOURS WITHOUT ACCIDENT",
+      sign_log: "Log",
+      sign_file: "File away",
+      filed_label: (n) => `Drawer: ${n}`,
+      hero_tagline: "A dinosaur park tycoon — where the rides have teeth.",
+      hero_desc: "Build enclosures, choose where each crate drops, and keep curious guests paying — preferably in one piece.",
       cta_play: "Play now",
-      hero_platforms: "Free browser demo (Desktop & Mobile) · 14 species · 8 levels · English & Português",
+      hero_platforms: "Free browser demo (Desktop & Mobile) · English & Português · No account",
+      helio_next: "Next remark",
+      helio_safety: "Are fences safe?",
+      dock_gallery: "Gallery",
+      dock_park: "The park",
+      dock_species: "Species",
+      dock_news: "Demo",
+      dock_support: "Support",
+      sec_gallery: "Gallery",
       gal_expand: "Expand",
-      cat_herb: "Herbivores",
-      cat_carn: "Carnivores",
-      cat_aqua: "Aquatic",
+      p1_title: "Build it your way",
+      p1_desc: "Wood, steel, or concrete enclosures, aquatic tanks, overlooks, 4 rides, and decorations placed right on the paths.",
+      p2_title: "Care for dinos (and cash)",
+      p2_desc: "Each species drops in a FRAGILE crate with its own diet, space, and mood. Bored dinosaurs test the fence.",
+      p3_title: "Happy guests spend more",
+      p3_desc: "Sell tickets, ice cream, and balloons, light up the night, and manage lines. Running guests make the daily newspaper.",
+      p4_title: "Crises, staff & paperwork",
+      p4_desc: "Breakouts, blackouts, and IT gate updates. Hire level 1–7 staff and choose: log the incident or file it away.",
+      sec_catalog: "Species catalog",
+      cat_herb: "Herbivores (7)",
+      cat_carn: "Carnivores (3)",
+      cat_aqua: "Aquatic (3)",
       group_herb: "Herbivore",
       group_carn: "Carnivore",
       group_aqua: "Aquatic",
       ds_fence: "Fence",
       ds_area: "Space",
       ds_appeal: "Appeal",
-      gtab_demo: "In the demo",
-      gtab_crises: "Crises",
-      gtab_devlog: "What's new",
+      ptero_note: "14th unlisted species: the pterosaur is not in our inventory, steals ice cream, and occasionally lifts a guest.",
+      sec_demo: "In the free demo (v0.4.5)",
       cta_roadmap: "Roadmap on Trello",
+      sec_devlog: "Latest releases",
       cta_all_devlog: "Full devlog",
-      sign_label: "HOURS WITHOUT ACCIDENT",
-      sign_log: "Log",
-      sign_file: "File away",
-      filed_label: (n) => `Drawer: ${n}`,
-      support_desc: "The demo is free. If you had fun, buy Helio an ice cream on Ko-fi.",
-      cta_kofi: "Buy ice cream on Ko-fi",
-      helio_next: "Next remark",
+      sec_support: "Support the park",
+      support_desc: "The demo is free. If you had fun, buy Helio an ice cream on Ko-fi — everything goes straight into development.",
+      cta_kofi: "Buy Helio ice cream (Ko-fi)",
+      sec_follow: "Follow",
+      link_web: "Play on website",
+      footer_sub: "Perfectly Safe · SIS 1993",
+      footer_about: "About",
+      footer_top: "Top",
+      about_title: "About Perfectly Safe",
+      about_name: "Perfectly Safe — v0.4.5",
+      about_text: "A dinosaur park tycoon built in Godot by Felipe Silva (Made by Felipe). SIS 1993 interface, 14 species, and two languages.",
       btn_close: "Close",
-      st_default: "Ready. Drag windows by their title bar or open the icons on the left.",
+      st_default: "Ready. Click Play now or explore the park.",
       st_play: "Opens the free demo right in your browser.",
       st_itch: "Opens the official game page on itch.io.",
       st_devlog: "Reads all release notes (0.1.0 to 0.4.5).",
-      st_logo: "Click the logo to swap the ice cream flavor.",
+      st_roadmap: "Opens the full-game roadmap on Trello.",
+      st_kofi: "Support by buying Helio an ice cream on Ko-fi.",
+      st_cycle_theme: "Cycles SIS 1993 color schemes (keys 1, 2, 3).",
+      st_day: "Switches park backdrop to daytime (D).",
+      st_night: "Switches park backdrop to night (N).",
       st_sound: "Toggles interface sounds (M).",
       st_lang_pt: "Português (BR).",
       st_lang_en: "English (US).",
-      st_helio: "Click Helio to chat.",
-      st_icon_play: "Opens the Perfectly Safe window.",
-      st_icon_gallery: "Opens the gallery with 9 demo screenshots.",
-      st_icon_catalog: "Opens the catalog of 13 buyable species.",
-      st_icon_game: "Opens demo overview, crises, and devlog.",
-      st_icon_support: "Opens Ko-fi, socials, and credits."
+      st_about: "Opens About Perfectly Safe (F1).",
+      st_logo: "Click to swap the ice cream flavor on the logo.",
+      st_helio: "Click Helio for another remark.",
+      st_log: "Logs the incident and resets the sign.",
+      st_file: "Files the incident in the drawer: the sign keeps climbing.",
+      st_reset_win: "Resets the main window to its original position.",
+      st_zoom: "Opens the screenshot at full size."
     }
   };
 
@@ -181,8 +230,6 @@
   const SOUNDS = {};
   const SOUND_FILES = {
     clique: "assets/sons/som_clique.wav",
-    abre: "assets/sons/som_gaveta.wav",
-    fecha: "assets/sons/som_fecha.wav",
     helio: "assets/sons/som_helio.wav",
     papel: "assets/sons/som_papel.wav",
     sino: "assets/sons/som_sino.wav"
@@ -201,25 +248,29 @@
     } catch (_) {}
   }
 
-  /* Falas curtas do Hélio */
   const HELIO_LINES = [
-    { mood: "normal", pt: "Oi! Sou o Hélio, cuido da segurança do parque. Pode abrir as janelas à vontade.", en: "Hi! I'm Helio, I handle park safety. Feel free to open any window." },
-    { mood: "feliz", pt: "Pitoco está no cercado. A ficha diz que é dócil — só falta a última página.", en: "Stubby is in the pen. The spec sheet says docile — only the last page is missing." },
-    { mood: "normal", pt: "Coloquei os termos de visitação nos guardanapos. Assim ninguém precisa procurar.", en: "I had the liability waiver printed on the napkins so nobody has to look for it." },
-    { mood: "alerta", pt: "Se alguém perguntar sobre a correria, estamos fazendo exercício de evacuação.", en: "If anyone asks about the running, we're doing an evacuation drill." },
-    { mood: "normal", pt: "Dica: clica no logo do jogo pra trocar o sabor do sorvete do tiranossauro.", en: "Tip: click the game logo to swap the tyrannosaurus's ice cream flavor." }
+    { mood: "normal", pt: "Oi! Sou o Hélio, cuido da segurança e da operação do parque. Que tal começar por uma calçada?", en: "Hi! I'm Helio, I handle park safety and operations. How about starting with a path?" },
+    { mood: "feliz", pt: "Pitoco já está no cercado. Na ficha diz que é dócil — só falta a última página.", en: "Stubby is in the enclosure. The spec sheet says docile — only the last page is missing." },
+    { mood: "normal", pt: "A partir de hoje abrimos à noite! O seguro ainda não cobre esse horário, mas já estão vendo isso.", en: "Starting today we open at night too! Insurance doesn't cover those hours yet, but they're on it." },
+    { mood: "alerta", pt: "Se alguém perguntar da correria lá na frente, estamos fazendo exercício de evacuação.", en: "If anyone asks about the running up ahead, we're doing an evacuation drill." },
+    { mood: "feliz", pt: "Pedi pra imprimirem os termos de visitação nos guardanapos. Assim ninguém precisa procurar.", en: "I asked them to print our visitor waiver on the napkins so nobody has to look for it." }
   ];
+
+  const HELIO_SPECIAL = {
+    safety: { mood: "alerta", pt: "Ouvindo esse barulho perto da cerca? Deve ser a sonorização. Vou pedir pra conferirem.", en: "Hear that noise by the fence? Must be the sound system. I'll have someone check." },
+    logged: { mood: "normal", pt: "Registrado e placa zerada. O marketing não gostou, mas o jurídico agradeceu.", en: "Logged and sign reset. Marketing wasn't thrilled, but Legal sent a thank-you note." },
+    filed: { mood: "feliz", pt: "Arquivado na gaveta! A placa nem piscou. Só torcer pro fiscal não abrir essa pasta.", en: "Filed in the drawer! The sign didn't blink. Just hope the inspector skips that folder." }
+  };
 
   const GALLERY = [
     { src: "assets/prints/parque.png", pt: "Parque aberto ao público", en: "Park open to the public" },
-    { src: "assets/prints/fuga.png", pt: "Fuga de tiranossauro", en: "Tyrannosaurus breakout" },
-    { src: "assets/prints/0.4.1.png", pt: "Tanque do mosassauro", en: "Mosasaurus tank" },
-    { src: "assets/prints/noite.png", pt: "Parque à noite", en: "Park at night" },
-    { src: "assets/prints/0.4.3.png", pt: "Praça e placa de acidentes", en: "Plaza & safety sign" },
+    { src: "assets/prints/fuga.png", pt: "Fuga de tiranossauro na praça", en: "Tyrannosaurus breakout" },
+    { src: "assets/prints/0.4.1.png", pt: "Tanque do mosassauro", en: "Mosasaurus aquatic tank" },
+    { src: "assets/prints/noite.png", pt: "Operação noturna", en: "Night operation" },
+    { src: "assets/prints/0.4.3.png", pt: "Praça iluminada e a placa", en: "Lit plaza & safety sign" },
     { src: "assets/prints/catalogo.png", pt: "Catálogo de espécies", en: "Species catalog" },
-    { src: "assets/prints/0.4.4.png", pt: "Equipe com níveis", en: "Staff with levels" },
-    { src: "assets/prints/0.4.2.png", pt: "Decoração na calçada", en: "Path decorations" },
-    { src: "assets/prints/0.4.0.png", pt: "Mapa de humor", en: "Guest mood map" }
+    { src: "assets/prints/0.4.4.png", pt: "Equipe com níveis e traços", en: "Staff with levels & traits" },
+    { src: "assets/prints/0.4.2.png", pt: "Decoração sobre a calçada", en: "Decorations on paths" }
   ];
 
   const SPECIES = [
@@ -242,44 +293,33 @@
 
   const DEMO_ITEMS = {
     pt: [
-      ["Campanha e modo livre", "8 níveis"],
-      ["Espécies (com pterossauro)", "14"],
-      ["Atrações (carrinho, balão, teleférico, bolha)", "4"],
-      ["Crises e jornal diário", "7 crises"],
-      ["Equipe com níveis e traços", "Nível 1 a 7"],
-      ["Temas SIS 1993", "Padrão, Sorveteria, Lanchonete"],
-      ["Idiomas e voz do Hélio", "PT e EN"]
+      "8 níveis de campanha + modo livre",
+      "14 espécies (terra, água e pterossauros)",
+      "4 atrações: carrinho, balão, teleférico e bolha",
+      "7 crises + placa de acidentes + jornal diário",
+      "Equipe do nível 1 ao 7 (com Regina e Dylan)",
+      "3 temas SIS 1993, Português e English com voz"
     ],
     en: [
-      ["Campaign & sandbox", "8 levels"],
-      ["Species (incl. pterosaur)", "14"],
-      ["Rides (cart, balloon, cable car, dome)", "4"],
-      ["Crises & daily newspaper", "7 crises"],
-      ["Staff with levels & traits", "Level 1 to 7"],
-      ["SIS 1993 themes", "Default, Ice Cream, Diner"],
-      ["Languages & Helio voice", "EN & PT"]
+      "8 campaign levels + sandbox mode",
+      "14 species (land, aquatic, and wild pterosaurs)",
+      "4 rides: safari cart, balloon, cable car & dome",
+      "7 crises + accident-free sign + daily newspaper",
+      "Level 1–7 staff (including Regina & Dylan)",
+      "3 SIS 1993 themes, English & Portuguese voiced"
     ]
   };
 
-  const CRISES = [
-    { pt: "Compis soltos — fogem por baixo da cerca e roubam sorvete.", en: "Loose compys — slip under fences and steal ice cream." },
-    { pt: "Fuga — a cerca cede; faça trilha de isca e chame o Controle de Danos.", en: "Breakout — fence snaps; lay a bait trail and call Damage Control." },
-    { pt: "Atualização dos portões — a TI abre todos os portões ao mesmo tempo.", en: "Gate update — IT opens every gate at the same time." },
-    { pt: "Temporal com apagão — raios derrubam geradores e param atrações.", en: "Storm blackout — lightning kills generators and stalls rides." },
-    { pt: "Imprensa, jurídico e fiscal — procuram o que você arquivou na gaveta.", en: "Press, lawyers & inspector — dig up whatever you filed away." }
-  ];
-
   const DEVLOG = [
-    { ver: "0.4.5", ptDate: "26 dez", enDate: "Dec 26", pt: ["Melhorias de áudio."], en: ["Audio improvements."] },
-    { ver: "0.4.4", ptDate: "26 dez", enDate: "Dec 26", pt: ["Nível 1 a 7 para equipe (Regina e Dylan), pontos fortes e defeitos em números."], en: ["Level 1–7 staff (Regina & Dylan) with numeric strengths and flaws."] },
-    { ver: "0.4.2", ptDate: "26 dez", enDate: "Dec 26", pt: ["Português e inglês na bandeira; bancos, lixeiras e postes direto na calçada."], en: ["Flag language switcher; benches, bins, and lamps directly on paths."] },
-    { ver: "0.4.1", ptDate: "26 dez", enDate: "Dec 26", pt: ["Animação nova por passada para todos os dinossauros."], en: ["Foot-planted animation for every dinosaur."] }
+    { ver: "0.4.5", ptDate: "26 dez", enDate: "Dec 26", pt: "Melhorias de áudio.", en: "Audio improvements." },
+    { ver: "0.4.4", ptDate: "26 dez", enDate: "Dec 26", pt: "Equipe com nível (1–7), Regina e Dylan, pontos fortes e defeitos em números.", en: "Level 1–7 staff (Regina & Dylan) with strengths and flaws in exact numbers." },
+    { ver: "0.4.2", ptDate: "26 dez", enDate: "Dec 26", pt: "Português e inglês na bandeira; bancos, lixeiras e postes sobre a calçada.", en: "Flag language switcher; benches, bins, and lamps directly on paths." },
+    { ver: "0.4.1", ptDate: "26 dez", enDate: "Dec 26", pt: "Animação nova por passada para todos os dinossauros.", en: "Brand-new foot-planted animation for every dinosaur." }
   ];
 
-  /* Estado */
   let lang = detectLang();
   let theme = "padrao";
-  let wall = "win31";
+  let parkTime = "day";
   let crtOn = false;
   let flavorIndex = 0;
   let helioIndex = 0;
@@ -288,11 +328,6 @@
   let currentDinoId = "tri";
   let accidentHours = 4;
   let filedCount = 0;
-  let topZ = 60;
-  let activeWinId = null;
-
-  const minimizedWins = new Set();
-  const positionedWins = new Set();
 
   function detectLang() {
     const p = new URLSearchParams(location.search).get("lang");
@@ -312,220 +347,50 @@
     document.getElementById("status-msg").textContent = text || t("st_default");
   }
 
-  /* ---------- Janelas Windows 3.1 ---------- */
-  function getStageSize() {
-    const s = document.getElementById("desktop-stage");
-    return { w: s.clientWidth, h: s.clientHeight };
-  }
-
-  function centerWindow(win, offset) {
-    const s = getStageSize();
-    const w = Math.min(parseInt(win.dataset.defaultW || "640", 10), s.w - 32);
-    const h = Math.min(parseInt(win.dataset.defaultH || "420", 10), s.h - 48);
-    const x = Math.max(150, Math.round((s.w - w) / 2) + (offset || 0));
-    const y = Math.max(20, Math.round((s.h - h) / 2) - 16 + (offset || 0));
-    win.style.width = Math.round(w / 2) * 2 + "px";
-    win.style.height = Math.round(h / 2) * 2 + "px";
-    win.style.left = Math.round(Math.min(x, s.w - w - 16) / 2) * 2 + "px";
-    win.style.top = Math.round(Math.min(y, s.h - h - 24) / 2) * 2 + "px";
-  }
-
-  function animateZoom(fromRect, toRect, done) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !fromRect) {
-      done();
-      return;
-    }
-    const layer = document.getElementById("windows-layer");
-    const lr = layer.getBoundingClientRect();
-    const z = document.createElement("div");
-    z.className = "win-zoom-rect";
-    z.style.left = Math.round((fromRect.left - lr.left) / 2) * 2 + "px";
-    z.style.top = Math.round((fromRect.top - lr.top) / 2) * 2 + "px";
-    z.style.width = Math.max(40, Math.round(fromRect.width / 2) * 2) + "px";
-    z.style.height = Math.max(24, Math.round(fromRect.height / 2) * 2) + "px";
-    layer.appendChild(z);
-    void z.offsetWidth;
-    z.style.left = toRect.left + "px";
-    z.style.top = toRect.top + "px";
-    z.style.width = toRect.width + "px";
-    z.style.height = toRect.height + "px";
-    setTimeout(() => { z.remove(); done(); }, 125);
-  }
-
-  function focusWindow(id) {
-    activeWinId = id;
-    document.querySelectorAll(".os-window").forEach((w) => {
-      const isMe = w.id === id && w.classList.contains("is-open");
-      w.classList.toggle("sis-inativa", !isMe);
-      if (isMe) {
-        topZ += 1;
-        w.style.zIndex = String(topZ);
-      }
-    });
-    syncChrome();
-  }
-
-  function openWindow(id, triggerEl, silent) {
-    const win = document.getElementById(id);
-    if (!win) return;
-
-    if (window.innerWidth <= 900) {
-      document.querySelectorAll(".os-window.is-open").forEach((w) => {
-        if (w.id !== id) w.classList.remove("is-open");
-      });
-    }
-
-    if (!positionedWins.has(id)) {
-      const openCount = document.querySelectorAll(".os-window.is-open").length;
-      centerWindow(win, openCount * 24);
-      positionedWins.add(id);
-    }
-
-    const wasOpen = win.classList.contains("is-open");
-    minimizedWins.delete(id);
-    renderMinimizedTray();
-
-    const finish = () => {
-      win.classList.add("is-open");
-      focusWindow(id);
-    };
-
-    if (!wasOpen) {
-      if (!silent) playSound("abre", 0.3);
-      const fromRect = triggerEl ? triggerEl.getBoundingClientRect() : null;
-      const toRect = {
-        left: parseInt(win.style.left, 10) || 200,
-        top: parseInt(win.style.top, 10) || 60,
-        width: parseInt(win.style.width, 10) || 640,
-        height: parseInt(win.style.height, 10) || 400
-      };
-      animateZoom(fromRect, toRect, finish);
-    } else {
-      if (!silent) playSound("clique", 0.25);
-      focusWindow(id);
-    }
-  }
-
-  function closeWindow(id) {
-    const win = document.getElementById(id);
-    if (!win) return;
-    win.classList.remove("is-open", "is-maximized");
-    minimizedWins.delete(id);
-    renderMinimizedTray();
-    playSound("fecha", 0.3);
-    focusTopOpen();
-  }
-
-  function minimizeWindow(id) {
-    const win = document.getElementById(id);
-    if (!win) return;
-    win.classList.remove("is-open");
-    minimizedWins.add(id);
-    renderMinimizedTray();
-    playSound("fecha", 0.25);
-    focusTopOpen();
-  }
-
-  function focusTopOpen() {
-    let best = null;
-    let bestZ = -1;
-    document.querySelectorAll(".os-window.is-open").forEach((w) => {
-      const z = parseInt(w.style.zIndex || "0", 10);
-      if (z > bestZ) { bestZ = z; best = w; }
-    });
-    if (best) focusWindow(best.id);
-    else { activeWinId = null; syncChrome(); }
-  }
-
-  function renderMinimizedTray() {
-    const tray = document.getElementById("minimized-tray");
-    tray.innerHTML = "";
-    minimizedWins.forEach((id) => {
-      const win = document.getElementById(id);
-      if (!win) return;
-      const title = win.querySelector(".sis-titulo h2").textContent;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "min-icon";
-      btn.innerHTML = `<img src="${win.dataset.icon}" alt=""><span>${title}</span>`;
-      btn.addEventListener("click", () => openWindow(id, btn));
-      tray.appendChild(btn);
-    });
-  }
-
-  function syncChrome() {
-    document.querySelectorAll(".desk-icon[data-open-win]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.openWin === activeWinId);
-    });
-    document.querySelectorAll("[data-check-win]").forEach((el) => {
-      const id = el.dataset.checkWin;
-      const win = document.getElementById(id);
-      if (id === activeWinId) el.innerHTML = "&#x2713;";
-      else if (win && win.classList.contains("is-open")) el.textContent = "•";
-      else el.textContent = "";
-    });
-  }
-
-  function makeDraggable(win) {
-    const titleBar = win.querySelector(".sis-titulo");
-    win.addEventListener("pointerdown", () => {
-      if (win.classList.contains("is-open") && activeWinId !== win.id) focusWindow(win.id);
-    });
-    titleBar.addEventListener("dblclick", (e) => {
-      if (e.target.closest("button") || window.innerWidth <= 900) return;
-      win.classList.toggle("is-maximized");
-      playSound("clique", 0.25);
-    });
-    titleBar.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button") || window.innerWidth <= 900 || win.classList.contains("is-maximized")) return;
-      focusWindow(win.id);
-      const x0 = e.clientX, y0 = e.clientY;
-      const startL = win.offsetLeft, startT = win.offsetTop;
-      const s = getStageSize();
-      const ghost = document.createElement("div");
-      ghost.className = "sis-contorno";
-      ghost.style.zIndex = "890";
-      ghost.style.left = startL + "px";
-      ghost.style.top = startT + "px";
-      ghost.style.width = win.offsetWidth + "px";
-      ghost.style.height = win.offsetHeight + "px";
-      win.parentNode.appendChild(ghost);
-      titleBar.setPointerCapture(e.pointerId);
-
-      const cx = (v) => Math.round(Math.min(Math.max(v, 4), s.w - 80) / 2) * 2;
-      const cy = (v) => Math.round(Math.min(Math.max(v, 4), s.h - 44) / 2) * 2;
-      const onMove = (ev) => { ghost.style.left = cx(startL + ev.clientX - x0) + "px"; ghost.style.top = cy(startT + ev.clientY - y0) + "px"; };
-      const onUp = (ev) => {
-        titleBar.removeEventListener("pointermove", onMove);
-        titleBar.removeEventListener("pointerup", onUp);
-        titleBar.removeEventListener("pointercancel", onUp);
-        ghost.remove();
-        if (ev.type === "pointerup") {
-          win.style.left = cx(startL + ev.clientX - x0) + "px";
-          win.style.top = cy(startT + ev.clientY - y0) + "px";
-        }
-      };
-      titleBar.addEventListener("pointermove", onMove);
-      titleBar.addEventListener("pointerup", onUp);
-      titleBar.addEventListener("pointercancel", onUp);
-    });
-  }
-
-  /* ---------- Renderizadores ---------- */
-  function applyWallpaper(next) {
-    wall = next;
-    document.getElementById("desktop-stage").dataset.wall = wall;
-    document.querySelectorAll("[data-check-wall]").forEach((el) => {
-      el.innerHTML = el.dataset.checkWall === wall ? "&#x2713;" : "";
-    });
-  }
-
+  const THEMES = ["padrao", "sorveteria", "lanchonete"];
   function applyTheme(next) {
-    theme = next;
+    theme = THEMES.includes(next) ? next : "padrao";
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll("[data-check-theme]").forEach((el) => {
       el.innerHTML = el.dataset.checkTheme === theme ? "&#x2713;" : "";
     });
+    document.getElementById("theme-quick-label").textContent = t("theme_short_" + theme);
+  }
+
+  function applyParkTime(mode) {
+    parkTime = mode === "night" ? "night" : "day";
+    document.getElementById("topo").dataset.time = parkTime;
+    document.getElementById("btn-day").setAttribute("aria-pressed", String(parkTime === "day"));
+    document.getElementById("btn-night").setAttribute("aria-pressed", String(parkTime === "night"));
+    document.querySelectorAll("[data-check-time]").forEach((el) => {
+      el.innerHTML = el.dataset.checkTime === parkTime ? "&#x2713;" : "";
+    });
+  }
+
+  function renderFlavorTip() {
+    const pos = `-${flavorIndex * 240}px 0`;
+    document.getElementById("hero-logo-sprite").style.backgroundPosition = pos;
+    document.getElementById("about-logo-sprite").style.backgroundPosition = pos;
+    document.getElementById("logo-flavor-tip").textContent = t("flavor_prefix") + FLAVORS[lang][flavorIndex];
+  }
+
+  function renderSign() {
+    const cEl = document.getElementById("accident-hours");
+    const fEl = document.getElementById("filed-badge");
+    cEl.textContent = String(accidentHours).padStart(2, "0");
+    cEl.classList.toggle("is-zero", accidentHours === 0);
+    if (filedCount > 0) {
+      fEl.textContent = I18N[lang].filed_label(filedCount);
+      fEl.classList.add("visible");
+    } else {
+      fEl.classList.remove("visible");
+    }
+  }
+
+  function renderHelio(entry) {
+    const moodMap = { normal: "assets/marca/helio-normal.png", feliz: "assets/marca/helio-feliz.png", alerta: "assets/marca/helio-alerta.png" };
+    document.getElementById("helio-img").src = moodMap[entry.mood] || moodMap.normal;
+    window.SIS.fala(document.getElementById("helio-text"), entry[lang]);
   }
 
   function renderGallery() {
@@ -538,7 +403,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "gallery-item-btn";
-      btn.textContent = `${idx + 1}. ${item[lang]}`;
+      btn.innerHTML = `<img src="${item.src}" alt=""><span><b>${idx + 1}.</b> ${item[lang]}</span>`;
       btn.addEventListener("click", () => { playSound("clique", 0.2); galleryIndex = idx; renderGallery(); });
       li.appendChild(btn);
       list.appendChild(li);
@@ -571,7 +436,7 @@
       btn.className = "dino-card";
       btn.setAttribute("aria-pressed", String(s.id === currentDinoId));
       const name = lang === "pt" ? s.ptName : s.enName;
-      btn.innerHTML = `<img src="${s.img}" alt="${name}"><span class="dino-name">${name}</span>`;
+      btn.innerHTML = `<img src="${s.img}" alt="${name}"><span class="dino-name">${name}</span><span class="dino-price-mini">${s.price}</span>`;
       btn.addEventListener("click", () => { playSound("clique", 0.2); currentDinoId = s.id; renderCatalog(); });
       grid.appendChild(btn);
     });
@@ -599,37 +464,13 @@
     priceEl.style.animation = "";
   }
 
-  function renderGameTabs() {
-    document.getElementById("demo-list").innerHTML = DEMO_ITEMS[lang]
-      .map(([k, v]) => `<li><span>${k}</span><span class="wire-row-val">${v}</span></li>`)
-      .join("");
-    document.getElementById("crises-list").innerHTML = CRISES
-      .map((c) => `<li><span style="display:flex;gap:8px"><span class="sis-dot is-err"></span><span>${c[lang]}</span></span></li>`)
+  function renderDemoAndDevlog() {
+    document.getElementById("demo-checklist").innerHTML = DEMO_ITEMS[lang]
+      .map((txt) => `<div class="sis-meta feita">${txt}</div>`)
       .join("");
     document.getElementById("devlog-entries").innerHTML = DEVLOG
-      .map((e) => `<div class="devlog-entry"><div class="devlog-entry-head"><span>v${e.ver}</span><span>${lang === "pt" ? e.ptDate : e.enDate}</span></div><ul>${e[lang].map((x) => `<li>${x}</li>`).join("")}</ul></div>`)
+      .map((e) => `<article class="devlog-entry"><div class="devlog-entry-head"><span>v${e.ver}</span><span>${lang === "pt" ? e.ptDate : e.enDate}</span></div><p>${e[lang]}</p></article>`)
       .join("");
-  }
-
-  function renderSign() {
-    const cEl = document.getElementById("accident-hours");
-    const fEl = document.getElementById("filed-badge");
-    cEl.textContent = String(accidentHours).padStart(2, "0");
-    cEl.classList.toggle("is-zero", accidentHours === 0);
-    if (filedCount > 0) {
-      fEl.textContent = I18N[lang].filed_label(filedCount);
-      fEl.classList.add("visible");
-    } else {
-      fEl.classList.remove("visible");
-    }
-  }
-
-  function speakHelio(entry) {
-    const dock = document.getElementById("helio-dock");
-    dock.classList.add("is-talking");
-    const moodMap = { normal: "assets/marca/helio-normal.png", feliz: "assets/marca/helio-feliz.png", alerta: "assets/marca/helio-alerta.png" };
-    document.getElementById("helio-img").src = moodMap[entry.mood] || moodMap.normal;
-    window.SIS.fala(document.getElementById("helio-text"), entry[lang]);
   }
 
   function applyLang(newLang, persist) {
@@ -638,82 +479,36 @@
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     document.documentElement.dataset.lang = lang;
     document.title = t("page_title");
+    document.getElementById("hero-win-title").textContent = t("win_title");
     document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { const v = t(el.dataset.i18nHtml); if (typeof v === "string") el.innerHTML = v; });
     document.querySelectorAll(".flag-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    document.querySelectorAll("[data-check-lang]").forEach((el) => { el.innerHTML = el.dataset.checkLang === lang ? "&#x2713;" : ""; });
     document.getElementById("link-itch-hero").href = LINKS.itch[lang];
     document.getElementById("link-itch-social").href = LINKS.itch[lang];
-    document.getElementById("hero-logo-sprite").setAttribute("aria-label", t("logo_alt"));
+    document.getElementById("theme-quick-label").textContent = t("theme_short_" + theme);
+    renderFlavorTip();
+    renderSign();
+    renderHelio(HELIO_LINES[helioIndex]);
     renderGallery();
     renderCatalog();
-    renderGameTabs();
-    renderSign();
-    renderMinimizedTray();
-    if (document.getElementById("helio-dock").classList.contains("is-talking")) {
-      speakHelio(HELIO_LINES[helioIndex]);
-    }
+    renderDemoAndDevlog();
     setStatus(t("st_default"));
   }
 
-  function updateClock() {
-    const d = new Date();
-    document.getElementById("status-clock").textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} · SIS 1993`;
+  function openModal(id) {
+    if (id === "modal-lightbox") updateLightbox();
+    const m = document.getElementById(id);
+    if (m) m.classList.add("open");
   }
 
-  /* ---------- Eventos ---------- */
+  function closeModals() {
+    document.querySelectorAll(".sis-modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+  }
+
   function bindEvents() {
     window.SIS.menus(document.getElementById("main-menus"));
-    document.querySelectorAll(".os-window").forEach(makeDraggable);
-
     const closeMenus = () => document.querySelectorAll("#main-menus details[open]").forEach((d) => { d.open = false; });
-
-    document.querySelectorAll("[data-open-win]").forEach((btn) => {
-      btn.addEventListener("click", () => { closeMenus(); openWindow(btn.dataset.openWin, btn); });
-    });
-    document.querySelectorAll("[data-close-win]").forEach((btn) => {
-      btn.addEventListener("click", (e) => { e.stopPropagation(); closeWindow(btn.dataset.closeWin); });
-    });
-    document.querySelectorAll("[data-min-win]").forEach((btn) => {
-      btn.addEventListener("click", (e) => { e.stopPropagation(); minimizeWindow(btn.dataset.minWin); });
-    });
-
-    document.querySelectorAll("[data-wm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        closeMenus();
-        const act = btn.dataset.wm;
-        const open = [...document.querySelectorAll(".os-window.is-open")];
-        if (act === "cascade") {
-          const s = getStageSize();
-          open.forEach((w, idx) => {
-            w.classList.remove("is-maximized");
-            w.style.left = Math.min(160 + idx * 32, Math.max(16, s.w - w.offsetWidth - 16)) + "px";
-            w.style.top = Math.min(28 + idx * 32, Math.max(16, s.h - w.offsetHeight - 24)) + "px";
-          });
-          playSound("clique", 0.25);
-        } else if (act === "tile" && open.length) {
-          const s = getStageSize();
-          const cols = open.length === 1 ? 1 : 2;
-          const rows = Math.ceil(open.length / cols);
-          const cw = Math.floor((s.w - 170) / cols) - 10;
-          const ch = Math.floor((s.h - 48) / rows) - 10;
-          open.forEach((w, idx) => {
-            w.classList.remove("is-maximized");
-            w.style.left = (156 + (idx % cols) * (cw + 10)) + "px";
-            w.style.top = (18 + Math.floor(idx / cols) * (ch + 10)) + "px";
-            w.style.width = cw + "px";
-            w.style.height = ch + "px";
-          });
-          playSound("clique", 0.25);
-        } else if (act === "close-all") {
-          open.forEach((w) => w.classList.remove("is-open"));
-          minimizedWins.clear();
-          renderMinimizedTray();
-          activeWinId = null;
-          syncChrome();
-          playSound("fecha", 0.3);
-        }
-      });
-    });
 
     document.querySelectorAll("[data-action]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -727,15 +522,23 @@
         else if (a === "youtube") window.open(LINKS.youtube, "_blank", "noopener");
         else if (a === "tiktok") window.open(LINKS.tiktok, "_blank", "noopener");
         else if (a === "felipe") window.open(LINKS.felipe, "_blank", "noopener");
+        else if (a === "about") openModal("modal-about");
       });
     });
 
-    document.querySelectorAll("[data-set-wall]").forEach((b) => b.addEventListener("click", () => {
-      playSound("clique", 0.2); applyWallpaper(b.dataset.setWall); closeMenus();
-    }));
     document.querySelectorAll("[data-set-theme]").forEach((b) => b.addEventListener("click", () => {
       playSound("clique", 0.2); applyTheme(b.dataset.setTheme); closeMenus();
     }));
+    document.getElementById("btn-cycle-theme").addEventListener("click", () => {
+      playSound("clique", 0.2); applyTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]);
+    });
+
+    document.querySelectorAll("[data-set-time]").forEach((b) => b.addEventListener("click", () => {
+      playSound("clique", 0.2); applyParkTime(b.dataset.setTime); closeMenus();
+    }));
+    document.getElementById("btn-day").addEventListener("click", () => { playSound("clique", 0.2); applyParkTime("day"); });
+    document.getElementById("btn-night").addEventListener("click", () => { playSound("clique", 0.2); applyParkTime("night"); });
+
     document.querySelector("[data-toggle-crt]").addEventListener("click", () => {
       crtOn = !crtOn;
       document.documentElement.dataset.crt = crtOn ? "on" : "off";
@@ -754,71 +557,53 @@
     document.getElementById("btn-sound").addEventListener("click", toggleSound);
     document.querySelector("[data-toggle-sound]").addEventListener("click", () => { toggleSound(); closeMenus(); });
 
-    document.querySelectorAll(".flag-btn").forEach((b) => b.addEventListener("click", () => {
-      playSound("clique", 0.2); applyLang(b.dataset.lang, true);
+    document.querySelectorAll("[data-set-lang], .flag-btn").forEach((b) => b.addEventListener("click", () => {
+      playSound("clique", 0.2); applyLang(b.dataset.setLang || b.dataset.lang, true); closeMenus();
     }));
 
-    document.getElementById("logo-trigger").addEventListener("click", () => {
-      flavorIndex = (flavorIndex + 1) % 5;
-      document.getElementById("hero-logo-sprite").style.backgroundPosition = `-${flavorIndex * 240}px 0`;
-      playSound("clique", 0.25);
-    });
+    const nextFlavor = () => { flavorIndex = (flavorIndex + 1) % 5; playSound("clique", 0.25); renderFlavorTip(); };
+    document.getElementById("logo-trigger").addEventListener("click", nextFlavor);
+    document.getElementById("about-logo-trigger").addEventListener("click", nextFlavor);
 
-    // Hélio
-    document.getElementById("helio-btn").addEventListener("click", () => {
-      const dock = document.getElementById("helio-dock");
-      playSound("helio", 0.25);
-      if (dock.classList.contains("is-talking")) {
-        helioIndex = (helioIndex + 1) % HELIO_LINES.length;
-      }
-      speakHelio(HELIO_LINES[helioIndex]);
-    });
-    document.getElementById("btn-helio-next").addEventListener("click", () => {
-      playSound("helio", 0.25);
-      helioIndex = (helioIndex + 1) % HELIO_LINES.length;
-      speakHelio(HELIO_LINES[helioIndex]);
-    });
-    document.getElementById("btn-helio-close").addEventListener("click", () => {
-      document.getElementById("helio-dock").classList.remove("is-talking");
-      playSound("fecha", 0.2);
-    });
+    const nextHelio = () => { playSound("helio", 0.25); helioIndex = (helioIndex + 1) % HELIO_LINES.length; renderHelio(HELIO_LINES[helioIndex]); };
+    document.getElementById("helio-btn").addEventListener("click", nextHelio);
+    document.getElementById("btn-helio-next").addEventListener("click", nextHelio);
+    document.getElementById("btn-helio-safety").addEventListener("click", () => { playSound("helio", 0.25); renderHelio(HELIO_SPECIAL.safety); });
 
-    // Placa dentro de Crises
     document.getElementById("btn-log-incident").addEventListener("click", () => {
-      accidentHours = 0; renderSign(); playSound("sino", 0.3);
+      accidentHours = 0; renderSign(); playSound("sino", 0.3); renderHelio(HELIO_SPECIAL.logged);
     });
     document.getElementById("btn-file-incident").addEventListener("click", () => {
-      accidentHours = Math.min(99, accidentHours + 1); filedCount += 1; renderSign(); playSound("papel", 0.35);
+      accidentHours = Math.min(99, accidentHours + 1); filedCount += 1; renderSign(); playSound("papel", 0.35); renderHelio(HELIO_SPECIAL.filed);
     });
 
-    // Galeria & Lightbox
     const stepGal = (d) => { playSound("clique", 0.2); galleryIndex = (galleryIndex + d + GALLERY.length) % GALLERY.length; renderGallery(); };
     document.getElementById("gal-prev").addEventListener("click", () => stepGal(-1));
     document.getElementById("gal-next").addEventListener("click", () => stepGal(1));
     document.getElementById("lb-prev").addEventListener("click", () => stepGal(-1));
     document.getElementById("lb-next").addEventListener("click", () => stepGal(1));
-    const openLb = () => { updateLightbox(); document.getElementById("modal-lightbox").classList.add("open"); playSound("abre", 0.25); };
-    document.getElementById("gal-expand").addEventListener("click", openLb);
-    document.getElementById("gallery-main-img").addEventListener("click", openLb);
-    document.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", () => {
-      document.getElementById(b.dataset.closeModal).classList.remove("open"); playSound("fecha", 0.2);
-    }));
-    document.getElementById("modal-lightbox").addEventListener("click", (e) => {
-      if (e.target.id === "modal-lightbox") e.currentTarget.classList.remove("open");
-    });
+    document.getElementById("gal-expand").addEventListener("click", () => openModal("modal-lightbox"));
+    document.getElementById("btn-lightbox").addEventListener("click", () => openModal("modal-lightbox"));
+    document.getElementById("gallery-main-img").addEventListener("click", () => openModal("modal-lightbox"));
 
-    // Abas
     document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
       playSound("clique", 0.2); currentCat = b.dataset.cat; renderCatalog();
     }));
-    document.querySelectorAll("[data-gtab]").forEach((b) => b.addEventListener("click", () => {
-      playSound("clique", 0.2);
-      const id = b.dataset.gtab;
-      document.querySelectorAll("[data-gtab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      ["demo", "crises", "devlog"].forEach((k) => { document.getElementById("gtab-" + k).style.display = k === id ? "" : "none"; });
-    }));
 
-    // Linha de estado
+    document.getElementById("btn-open-about-mini").addEventListener("click", () => openModal("modal-about"));
+    document.getElementById("btn-footer-about").addEventListener("click", () => openModal("modal-about"));
+    document.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", closeModals));
+    document.querySelectorAll(".sis-modal-backdrop").forEach((bd) => bd.addEventListener("click", (e) => { if (e.target === bd) closeModals(); }));
+
+    document.getElementById("hero-reset-btn").addEventListener("click", () => {
+      const hw = document.getElementById("hero-window");
+      hw.style.left = ""; hw.style.top = "";
+      playSound("clique", 0.2);
+    });
+    if (window.matchMedia("(min-width: 1041px)").matches) {
+      window.SIS.arrasta(document.getElementById("hero-window"));
+    }
+
     document.querySelectorAll("[data-status-key]").forEach((el) => {
       el.addEventListener("pointerenter", () => setStatus(t(el.dataset.statusKey)));
       el.addEventListener("focus", () => setStatus(t(el.dataset.statusKey)));
@@ -826,14 +611,18 @@
       el.addEventListener("blur", () => setStatus(t("st_default")));
     });
 
-    // Teclado
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") document.getElementById("modal-lightbox").classList.remove("open");
-      else if (e.key === "F1") { e.preventDefault(); openWindow("win-support"); }
-      else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.key === "Escape") closeModals();
+      else if (e.key === "F1") { e.preventDefault(); openModal("modal-about"); }
+      else if (document.getElementById("modal-lightbox").classList.contains("open")) {
+        if (e.key === "ArrowLeft") stepGal(-1);
+        else if (e.key === "ArrowRight") stepGal(1);
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
         if (e.key === "1") applyTheme("padrao");
         else if (e.key === "2") applyTheme("sorveteria");
         else if (e.key === "3") applyTheme("lanchonete");
+        else if (e.key === "d" || e.key === "D") applyParkTime("day");
+        else if (e.key === "n" || e.key === "N") applyParkTime("night");
         else if (e.key === "t" || e.key === "T") document.querySelector("[data-toggle-crt]").click();
         else if (e.key === "m" || e.key === "M") toggleSound();
       }
@@ -841,12 +630,7 @@
   }
 
   bindEvents();
-  applyWallpaper("win31");
   applyTheme("padrao");
+  applyParkTime("day");
   applyLang(lang, false);
-  updateClock();
-  setInterval(updateClock, 15000);
-
-  // Apenas 1 janela limpa no centro ao entrar!
-  openWindow("win-play", null, true);
 })();
