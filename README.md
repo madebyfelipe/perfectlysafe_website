@@ -1,20 +1,44 @@
-# Perfeitamente Seguro / Perfectly Safe — Website
+# Perfeitamente Seguro: site
 
-Página oficial do jogo **Perfeitamente Seguro** (*Perfectly Safe*), construída sobre o design system **SIS 1993** em português (PT-BR) e inglês (EN).
+Página do jogo [Perfeitamente Seguro](https://perfectlysafe.madebyfelipe.com.br) (em inglês, *Perfectly Safe*). HTML, CSS e JavaScript puros, sem build, sobre o design system do jogo, o SIS 1993.
 
-## Destaques
+No ar, este site fica na raiz do domínio. O jogo abre em `/jogar/` e o devlog em `/devlog/`; os dois saem do repositório do jogo, não deste.
 
-- **Hero sobre o parque vivo:** janela arrastável pelo contorno (`SIS.arrasta`), logo clicável com os 5 sabores de sorvete, Hélio interativo com falas oficiais (`SIS.fala`), placa **HORAS SEM ACIDENTE** (`Registrar` / `Arquivar`) e barra de ferramentas SIS 1993 com alternância Dia/Noite.
-- **Bilíngue (PT-BR e EN):** bandeiras pixeladas na barra superior e menu `Idioma / Language`, sincronizado com `localStorage` (`ps-lingua`).
-- **3 esquemas de cores oficiais:** Padrão, Sorveteria e Lanchonete (teclas `1`, `2`, `3`), modo Dia/Noite (`D`/`N`), tela de tubo CRT (`T`) e sons reais extraídos do jogo (`M`).
-- **Conteúdo direto e enxuto:** galeria com 8 capturas reais e lightbox, 4 pilares visuais do jogo, catálogo interativo das 13 espécies compráveis + pterossauro, resumo da demo `v0.4.5`, últimas versões do devlog, Ko-fi e links oficiais.
-
-## Como rodar localmente
-
-Site estático puro (HTML, CSS e JS, sem build):
+## Ver no computador
 
 ```bash
 python -m http.server 8093
 ```
 
-Acesse `http://127.0.0.1:8093/`.
+Abra `http://127.0.0.1:8093/`. Os botões de jogar e do devlog só funcionam no ar.
+
+## Onde mexer
+
+| Quero mudar | Abra |
+| --- | --- |
+| Versão, links, falas do Hélio, espécies, galeria, novidades | `textos.js` |
+| Texto em português da página | `index.html` |
+| Texto em inglês | bloco `EN` do `textos.js` |
+| Comportamento (idioma, menus, galeria, catálogo) | `app.js` |
+| Aparência | `styles.css` (página) e `sis/` (design system) |
+
+### Saiu versão nova
+
+1. Troque `VERSAO` no alto do `textos.js`. O número muda na página inteira.
+2. Ponha a novidade no alto de `DEVLOG`, nos dois idiomas, e tire a mais antiga.
+3. Se a cara do jogo mudou, troque as fotos em `assets/galeria/`: `nome-pt.webp`, `nome-en.webp` e as miniaturas em `mini/`.
+
+### Imagens
+
+O jogo desenha cada ponto em 2x2. Salve as fotos em WebP sem perda, em 1920x1080: elas ficam com 130 a 220 KB. No CSS, amplie só em escala inteira para o ponto não borrar.
+
+## Atalhos
+
+`1` `2` `3` trocam as cores, `D` e `N` trocam dia e noite, `T` liga a tela de tubo, `M` liga os sons e `F1` abre o Sobre.
+
+## Créditos
+
+- Trailer: "Into The Wilds" e "Simulacra", de Scott Buckley, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Sons: vêm do jogo, com licença de uso dentro dele. Não reaproveite os arquivos em outro projeto.
+- Letras: Inter Tight e Jersey 15 (SIL OFL 1.1).
+- Marca, personagens e imagens: Felipe Silva. Todos os direitos reservados.

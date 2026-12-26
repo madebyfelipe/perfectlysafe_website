@@ -3,108 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Perfeitamente Seguro — Parque de Dinossauros</title>
-  <meta name="description" content="Parque de dinossauros aberto ao público. Você constrói, compra os bichos e escolhe onde cada caixa cai. O Hélio cuida da papelada.">
+  <title>Perfeitamente Seguro: administre um parque de dinossauros</title>
+  <meta name="description" content="Abra um parque de dinossauros ao público. Construa os cercados, escolha onde cada caixa cai e venda sorvete. Jogue a demo de graça no navegador.">
   <meta name="theme-color" content="#008080">
+  <link rel="canonical" href="https://perfectlysafe.madebyfelipe.com.br/">
+  <link rel="alternate" hreflang="pt-BR" href="https://perfectlysafe.madebyfelipe.com.br/?lang=pt">
+  <link rel="alternate" hreflang="en" href="https://perfectlysafe.madebyfelipe.com.br/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://perfectlysafe.madebyfelipe.com.br/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Perfeitamente Seguro">
   <meta property="og:title" content="Perfeitamente Seguro">
-  <meta property="og:description" content="Parque de dinossauros aberto ao público. Você constrói, compra os bichos e escolhe onde cada caixa cai. O Hélio cuida da papelada.">
-  <meta property="og:image" content="https://perfectlysafe.madebyfelipe.com.br/cartao.png">
-  <meta property="og:url" content="https://perfectlysafe.madebyfelipe.com.br">
+  <meta property="og:description" content="Abra um parque de dinossauros ao público. Construa os cercados, escolha onde cada caixa cai e venda sorvete. Jogue a demo de graça no navegador.">
+  <meta property="og:url" content="https://perfectlysafe.madebyfelipe.com.br/">
+  <meta property="og:image" content="https://perfectlysafe.madebyfelipe.com.br/assets/marca/cartao.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/marca/icone-app.png">
   <link rel="apple-touch-icon" href="assets/marca/icone-app.png">
+  <link rel="preload" as="font" type="font/woff" href="fonts/SisSans-Regular.woff" crossorigin>
   <link rel="stylesheet" href="sis/tokens.css">
   <link rel="stylesheet" href="sis/bundle.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Perfeitamente Seguro",
+    "alternateName": "Perfectly Safe",
+    "url": "https://perfectlysafe.madebyfelipe.com.br/",
+    "image": "https://perfectlysafe.madebyfelipe.com.br/assets/marca/cartao.png",
+    "description": "Abra um parque de dinossauros ao público. Construa os cercados, escolha onde cada caixa cai e venda sorvete.",
+    "genre": ["Simulação", "Gestão"],
+    "gamePlatform": ["Navegador", "Windows", "Android"],
+    "inLanguage": ["pt-BR", "en"],
+    "author": { "@type": "Person", "name": "Felipe Silva", "url": "https://madebyfelipe.com.br" },
+    "sameAs": ["https://aragxmi.itch.io/perfeitamente-seguro", "https://www.youtube.com/@perfeitamenteseguro", "https://www.tiktok.com/@perfeitamenteseguro"]
+  }
+  </script>
 </head>
 <body class="sis">
+  <a class="pula" href="#galeria" data-i18n="pula">Pule para o conteúdo</a>
 
-  <!-- Barra de Menus SIS 1993 -->
+  <!-- Barra de menus -->
   <header class="topbar">
-    <nav class="sis-menus" id="main-menus" aria-label="Menu principal">
+    <nav class="sis-menus" id="main-menus" aria-label="Menu principal" data-i18n-aria="nav">
       <details>
         <summary data-i18n-html="menu_park"><u>P</u>arque</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-action="play" data-status-key="st_play"><i></i><span data-i18n="menu_play">Jogar no navegador</span><span>F5</span></button>
-          <button type="button" data-action="itch" data-status-key="st_itch"><i></i><span data-i18n="menu_itch">Abrir no itch.io</span><span></span></button>
-          <button type="button" data-action="devlog" data-status-key="st_devlog"><i></i><span data-i18n="menu_devlog">Devlog (v0.4.5)</span><span></span></button>
+          <button type="button" data-go="play"><i></i><span data-i18n="menu_play">Jogar no navegador</span><span></span></button>
+          <button type="button" data-go="itch"><i></i><span data-i18n="menu_itch">Abrir no itch.io</span><span></span></button>
+          <button type="button" data-go="devlog"><i></i><span data-i18n="menu_devlog">Ler o devlog</span><span></span></button>
           <hr>
-          <button type="button" data-action="roadmap" data-status-key="st_roadmap"><i></i><span data-i18n="menu_roadmap">Roadmap no Trello</span><span></span></button>
-          <button type="button" data-action="kofi" data-status-key="st_kofi"><i></i><span data-i18n="menu_kofi">Apoiar no Ko-fi...</span><span></span></button>
+          <button type="button" data-go="roadmap"><i></i><span data-i18n="menu_roadmap">Ver o que vem por aí</span><span></span></button>
+          <button type="button" data-go="kofi"><i></i><span data-i18n="menu_kofi">Comprar um sorvete pro Hélio</span><span></span></button>
         </div>
       </details>
 
       <details>
         <summary data-i18n-html="menu_view"><u>V</u>er</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-set-theme="padrao"><i data-check-theme="padrao">&#x2713;</i><span data-i18n="theme_padrao">Cores: Padrão</span><span>1</span></button>
+          <button type="button" data-set-theme="padrao"><i data-check-theme="padrao"></i><span data-i18n="theme_padrao">Cores: Padrão</span><span>1</span></button>
           <button type="button" data-set-theme="sorveteria"><i data-check-theme="sorveteria"></i><span data-i18n="theme_sorveteria">Cores: Sorveteria</span><span>2</span></button>
           <button type="button" data-set-theme="lanchonete"><i data-check-theme="lanchonete"></i><span data-i18n="theme_lanchonete">Cores: Lanchonete</span><span>3</span></button>
           <hr>
-          <button type="button" data-set-time="day"><i data-check-time="day">&#x2713;</i><span data-i18n="time_day">Parque de dia</span><span>D</span></button>
+          <button type="button" data-set-time="day"><i data-check-time="day"></i><span data-i18n="time_day">Parque de dia</span><span>D</span></button>
           <button type="button" data-set-time="night"><i data-check-time="night"></i><span data-i18n="time_night">Parque à noite</span><span>N</span></button>
-          <button type="button" data-toggle-crt><i data-check-crt></i><span data-i18n="view_crt">Tela de tubo (CRT)</span><span>T</span></button>
-          <button type="button" data-toggle-sound><i data-check-sound>&#x2713;</i><span data-i18n="view_sound">Sons</span><span>M</span></button>
-        </div>
-      </details>
-
-      <details>
-        <summary data-i18n-html="menu_lang"><u>I</u>dioma</summary>
-        <div class="sis-lista-menu">
-          <button type="button" data-set-lang="pt"><i data-check-lang="pt">&#x2713;</i><span>Português (BR)</span><span></span></button>
-          <button type="button" data-set-lang="en"><i data-check-lang="en"></i><span>English (US)</span><span></span></button>
+          <hr>
+          <button type="button" data-toggle-crt><i data-check-crt></i><span data-i18n="view_crt">Tela de tubo</span><span>T</span></button>
+          <button type="button" data-toggle-sound><i data-check-sound></i><span data-i18n="view_sound">Sons</span><span>M</span></button>
         </div>
       </details>
 
       <details>
         <summary data-i18n-html="menu_help"><u>A</u>juda</summary>
         <div class="sis-lista-menu">
-          <button type="button" data-action="about"><i></i><span data-i18n="menu_about">Sobre o Perfeitamente Seguro...</span><span>F1</span></button>
+          <button type="button" data-go="about"><i></i><span data-i18n="menu_about">Sobre o jogo</span><span>F1</span></button>
           <hr>
-          <button type="button" data-action="youtube"><i></i><span>YouTube</span><span></span></button>
-          <button type="button" data-action="tiktok"><i></i><span>TikTok</span><span></span></button>
-          <button type="button" data-action="felipe"><i></i><span>madebyfelipe.com.br</span><span></span></button>
+          <button type="button" data-go="youtube"><i></i><span>YouTube</span><span></span></button>
+          <button type="button" data-go="tiktok"><i></i><span>TikTok</span><span></span></button>
+          <button type="button" data-go="felipe"><i></i><span>madebyfelipe.com.br</span><span></span></button>
         </div>
       </details>
     </nav>
 
     <div class="topbar-right">
-      <button type="button" class="top-tool-btn" id="btn-sound" aria-pressed="true" aria-label="Som" data-status-key="st_sound">
-        <img id="sound-icon" src="assets/barra/s_som.png" alt="">
+      <a class="top-play" id="top-play" href="jogar/" target="_blank" rel="noopener" data-status-key="st_play" tabindex="-1" aria-hidden="true">
+        <img src="assets/barra/vel1.png" width="14" height="20" alt=""><span class="so-largo" data-i18n="cta_play">Jogar agora</span><span class="so-estreito" data-i18n="cta_play_curto">Jogar</span>
+      </a>
+      <button type="button" class="top-tool-btn" id="btn-sound" aria-pressed="true" aria-label="Sons" data-i18n-aria="view_sound" data-status-key="st_sound">
+        <img id="sound-icon" src="assets/barra/s_som.png" width="24" height="24" alt="">
       </button>
-      <button type="button" class="top-tool-btn" id="btn-cycle-theme" data-status-key="st_cycle_theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span class="tool-label" id="theme-quick-label">Padrão</span>
-      </button>
-      <button type="button" class="flag-btn" data-lang="pt" aria-label="Português" title="Português" aria-pressed="true" data-status-key="st_lang_pt">
+      <button type="button" class="flag-btn" data-lang="pt" aria-label="Português" aria-pressed="true" data-status-key="st_lang_pt">
         <i aria-hidden="true"></i><span>PT</span>
       </button>
-      <button type="button" class="flag-btn" data-lang="en" aria-label="English" title="English" aria-pressed="false" data-status-key="st_lang_en">
+      <button type="button" class="flag-btn" data-lang="en" aria-label="English" aria-pressed="false" data-status-key="st_lang_en">
         <i aria-hidden="true"></i><span>EN</span>
       </button>
     </div>
   </header>
 
-  <!-- Seção 1: O Parque (Hero) -->
-  <section class="hero" id="topo" data-time="day" aria-label="Parque">
+  <!-- Abertura: o parque, com o tiranossauro fora do cercado -->
+  <section class="hero" id="topo" data-time="day" aria-labelledby="hero-win-title">
     <div class="hero-hud">
-      <div class="sis-painel hud-stats" role="status">
-        <span class="hud-stat"><img src="assets/pinos/numero-moeda.png" alt=""><span data-i18n="hud_demo">Demo v0.4.5</span></span>
-        <span class="sis-traco" aria-hidden="true"></span>
-        <span class="hud-stat"><img src="assets/pinos/dino.png" alt=""><span data-i18n="hud_species">14 espécies</span></span>
-        <span class="sis-traco" aria-hidden="true"></span>
-        <span class="hud-stat"><img src="assets/barra/metas.png" alt=""><span data-i18n="hud_levels">8 níveis</span></span>
-        <span class="sis-traco" aria-hidden="true"></span>
-        <span class="hud-stat"><img src="assets/barra/aviso.png" alt=""><span data-i18n="hud_crises">7 crises</span></span>
-      </div>
+      <ul class="sis-painel hud-stats">
+        <li class="hud-stat"><img src="assets/pinos/numero-moeda.png" width="22" height="22" alt=""><span>Demo <span data-versao></span></span></li>
+        <li class="hud-stat"><img src="assets/barra/dino.png" width="24" height="24" alt=""><span data-i18n="hud_species">13 espécies</span></li>
+        <li class="hud-stat"><img src="assets/barra/metas.png" width="24" height="22" alt=""><span data-i18n="hud_levels">8 níveis</span></li>
+        <li class="hud-stat"><img src="assets/barra/aviso.png" width="22" height="22" alt=""><span data-i18n="hud_crises">7 crises</span></li>
+      </ul>
 
-      <div class="sign-board" aria-live="polite">
+      <div class="sign-board">
         <div>
-          <div class="sign-label" data-i18n="sign_label">HORAS SEM ACIDENTE</div>
-          <div style="display:flex;align-items:center;gap:8px">
+          <div class="sign-label" data-i18n="sign_label">Horas sem acidente</div>
+          <div class="sign-nums" aria-live="polite">
             <span class="sign-count" id="accident-hours">04</span>
-            <span class="sign-filed" id="filed-badge">0</span>
+            <span class="sign-filed" id="filed-badge" hidden></span>
           </div>
         </div>
         <div class="sign-actions">
@@ -118,253 +134,202 @@
       <section class="sis-janela hero-window" id="hero-window" aria-labelledby="hero-win-title">
         <div class="sis-dentro">
           <header class="sis-titulo">
-            <button type="button" class="sis-fechar" id="hero-reset-btn" aria-label="Centralizar janela" data-status-key="st_reset_win"></button>
-            <h1 id="hero-win-title" style="flex:1;text-align:center;font-weight:700;line-height:34px;padding:0 10px;white-space:nowrap;overflow:hidden;font-size:inherit;margin:0">Perfeitamente Seguro — v0.4.5</h1>
-            <button type="button" class="sis-mini" id="btn-open-about-mini" aria-label="Sobre" data-status-key="st_about"></button>
+            <button type="button" class="sis-fechar" id="hero-reset-btn" aria-label="Devolver a janela ao lugar" data-i18n-aria="st_reset_win" data-status-key="st_reset_win"></button>
+            <h1 class="win-title" id="hero-win-title" data-i18n="game_name">Perfeitamente Seguro</h1>
+            <button type="button" class="sis-mini" data-go="about" aria-label="Sobre o jogo" data-i18n-aria="menu_about" data-status-key="st_about"></button>
           </header>
 
           <div class="hero-body">
             <div class="hero-top">
-              <div>
-                <button type="button" class="logo-trigger" id="logo-trigger" data-status-key="st_logo">
-                  <span class="logo-sprite" id="hero-logo-sprite" role="img" aria-label="Perfeitamente Seguro"></span>
+              <div class="hero-logo">
+                <button type="button" class="logo-trigger" id="logo-trigger" aria-label="Trocar o sabor do sorvete" data-i18n-aria="st_logo" data-status-key="st_logo">
+                  <span class="logo-sprite"></span>
                 </button>
                 <span class="logo-flavor-tip" id="logo-flavor-tip">Sorvete: morango</span>
               </div>
 
               <div class="hero-copy">
-                <b data-i18n="hero_tagline">Tycoon de parque de dinossauros — com dentes.</b>
-                <p data-i18n="hero_desc">Construa os cercados, escolha onde cada caixa cai e tente manter os visitantes pagantes. De preferência, inteiros.</p>
+                <p class="hero-tagline" data-i18n="hero_tagline">Abra um parque de dinossauros ao público.</p>
+                <p data-i18n="hero_desc">Construa os cercados, escolha onde cada caixa cai e mantenha os visitantes pagando. De preferência, inteiros.</p>
               </div>
             </div>
 
-            <div class="hero-actions">
-              <a class="sis-botao sis-padrao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener" data-status-key="st_play">
-                <img src="assets/barra/vel1.png" width="24" height="24" alt="">
+            <div class="hero-actions" id="hero-actions">
+              <a class="sis-botao sis-padrao hero-play" href="jogar/" target="_blank" rel="noopener" data-status-key="st_play">
+                <img src="assets/barra/vel1.png" width="21" height="30" alt="">
                 <span data-i18n="cta_play">Jogar agora</span>
               </a>
-              <a class="sis-botao" id="link-itch-hero" href="https://aragxmi.itch.io/perfeitamente-seguro" target="_blank" rel="noopener" data-status-key="st_itch">
+              <a class="sis-botao" data-link="itch" href="https://aragxmi.itch.io/perfeitamente-seguro" target="_blank" rel="noopener" data-status-key="st_itch">
                 <img src="assets/barra/pasta.png" width="24" height="24" alt="">
                 <span>itch.io</span>
               </a>
-              <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener" data-status-key="st_devlog">
+              <a class="sis-botao" href="devlog/" target="_blank" rel="noopener" data-status-key="st_devlog">
                 <img src="assets/barra/info.png" width="24" height="24" alt="">
-                <span>Devlog 0.4.5</span>
+                <span>Devlog</span>
               </a>
             </div>
 
-            <div class="sis-fundo hero-foot" data-i18n="hero_platforms">Demo gratuita no navegador (PC e celular) · Português e English · Sem conta</div>
+            <p class="hero-foot" data-i18n="hero_foot">Jogue de graça no navegador, no computador ou no celular. Você não precisa criar conta.</p>
           </div>
         </div>
       </section>
 
-      <aside class="helio-corner" aria-label="Hélio">
-        <button type="button" class="helio-btn" id="helio-btn" data-status-key="st_helio" aria-label="Falar com o Hélio">
-          <img id="helio-img" src="assets/marca/helio-normal.png" width="148" height="154" alt="Hélio">
+      <aside class="helio-corner" aria-label="Hélio" data-i18n-aria="helio">
+        <button type="button" class="helio-btn" id="helio-btn" data-status-key="st_helio" aria-label="Falar com o Hélio" data-i18n-aria="helio_talk">
+          <img id="helio-img" src="assets/marca/helio-alerta.png" width="150" height="156" alt="">
         </button>
 
         <div class="sis-balao helio-bubble">
           <svg class="sis-bico" width="22" height="20" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="0" y="0" width="22" height="2" style="fill:var(--texto)"/>
-            <rect x="2" y="2" width="20" height="2" style="fill:var(--texto)"/>
-            <rect x="6" y="2" width="16" height="2" style="fill:var(--popup)"/>
-            <rect x="4" y="4" width="18" height="2" style="fill:var(--texto)"/>
-            <rect x="8" y="4" width="14" height="2" style="fill:var(--popup)"/>
-            <rect x="6" y="6" width="16" height="2" style="fill:var(--texto)"/>
-            <rect x="10" y="6" width="12" height="2" style="fill:var(--popup)"/>
-            <rect x="8" y="8" width="14" height="2" style="fill:var(--texto)"/>
-            <rect x="12" y="8" width="10" height="2" style="fill:var(--popup)"/>
-            <rect x="10" y="10" width="12" height="2" style="fill:var(--texto)"/>
-            <rect x="14" y="10" width="8" height="2" style="fill:var(--popup)"/>
-            <rect x="12" y="12" width="10" height="2" style="fill:var(--texto)"/>
-            <rect x="16" y="12" width="6" height="2" style="fill:var(--popup)"/>
-            <rect x="14" y="14" width="8" height="2" style="fill:var(--texto)"/>
-            <rect x="18" y="14" width="4" height="2" style="fill:var(--popup)"/>
-            <rect x="16" y="16" width="6" height="2" style="fill:var(--texto)"/>
-            <rect x="20" y="16" width="2" height="2" style="fill:var(--popup)"/>
-            <rect x="18" y="18" width="4" height="2" style="fill:var(--texto)"/>
+            <path style="fill:var(--texto)" d="M0 0h22v20h-4v-2h-2v-2h-2v-2h-2v-2h-2v-2h-2V8H8V6H6V4H4V2H0z"/>
+            <path style="fill:var(--popup)" d="M6 2h16v16h-2v-2h-2v-2h-2v-2h-2v-2h-2V8h-2V6H8V4H6z"/>
           </svg>
-          <p id="helio-text"></p>
+          <p id="helio-text">Oi! Sou o Hélio, cuido da segurança do parque. Se alguém perguntar dessa correria, a gente está fazendo um exercício de evacuação.</p>
           <div class="sis-opcoes">
-            <button type="button" class="sis-botao sis-padrao" id="btn-helio-next"><span data-i18n="helio_next">Outro recado</span></button>
+            <button type="button" class="sis-botao sis-padrao" id="btn-helio-next"><span data-i18n="helio_next">E o que mais?</span></button>
             <button type="button" class="sis-botao" id="btn-helio-safety"><span data-i18n="helio_safety">E as cercas?</span></button>
           </div>
         </div>
       </aside>
     </div>
 
-    <div class="hero-dock-wrap">
-      <div class="hero-dock" role="toolbar" aria-label="Navegação do parque">
+    <nav class="hero-dock-wrap" aria-label="Partes da página" data-i18n-aria="dock">
+      <div class="hero-dock">
         <span class="sis-perigo" aria-hidden="true"></span>
-        <div class="dock-group" style="margin-left:8px">
-          <a class="sis-botao dock-btn" href="#galeria"><img src="assets/barra/olhar.png" alt=""><span data-i18n="dock_gallery">Galeria</span></a>
-          <a class="sis-botao dock-btn" href="#o-parque"><img src="assets/barra/cercado.png" alt=""><span data-i18n="dock_park">O parque</span></a>
-          <a class="sis-botao dock-btn" href="#catalogo"><img src="assets/barra/pecas.png" alt=""><span data-i18n="dock_species">Espécies</span></a>
-          <a class="sis-botao dock-btn" href="#novidades"><img src="assets/barra/metas.png" alt=""><span data-i18n="dock_news">Demo</span></a>
-          <a class="sis-botao dock-btn" href="#apoiar"><img src="assets/barra/contas.png" alt=""><span data-i18n="dock_support">Apoiar</span></a>
+        <div class="dock-group">
+          <a class="sis-botao dock-btn" href="#galeria"><img src="assets/barra/olhar.png" width="32" height="32" alt=""><span data-i18n="dock_gallery">Galeria</span></a>
+          <a class="sis-botao dock-btn" href="#o-parque"><img src="assets/barra/cercado.png" width="32" height="32" alt=""><span data-i18n="dock_park">O parque</span></a>
+          <a class="sis-botao dock-btn" href="#catalogo"><img src="assets/barra/dino.png" width="32" height="32" alt=""><span data-i18n="dock_species">Espécies</span></a>
+          <a class="sis-botao dock-btn" href="#novidades"><img src="assets/barra/metas.png" width="26" height="24" alt=""><span data-i18n="dock_news">Demo</span></a>
+          <a class="sis-botao dock-btn" href="#apoiar"><img src="assets/pinos/sorvete.png" width="22" height="22" alt=""><span data-i18n="dock_support">Apoiar</span></a>
         </div>
-        <span class="sis-traco" aria-hidden="true"></span>
-        <div class="dock-group" style="margin-right:8px">
-          <button type="button" class="sis-botao dock-btn icon-only" id="btn-day" aria-pressed="true" title="Dia" aria-label="Dia" data-status-key="st_day"><img src="assets/barra/sol.png" alt=""></button>
-          <button type="button" class="sis-botao dock-btn icon-only" id="btn-night" aria-pressed="false" title="Noite" aria-label="Noite" data-status-key="st_night"><img src="assets/barra/lua.png" alt=""></button>
+        <div class="dock-group dock-hora">
+          <button type="button" class="sis-botao dock-btn icon-only" id="btn-day" aria-pressed="true" aria-label="Parque de dia" data-i18n-aria="time_day" data-status-key="st_day"><img src="assets/barra/sol.png" width="32" height="32" alt=""></button>
+          <button type="button" class="sis-botao dock-btn icon-only" id="btn-night" aria-pressed="false" aria-label="Parque à noite" data-i18n-aria="time_night" data-status-key="st_night"><img src="assets/barra/lua.png" width="32" height="32" alt=""></button>
         </div>
         <span class="sis-perigo" aria-hidden="true"></span>
       </div>
-    </div>
+    </nav>
   </section>
 
-  <!-- Área de Trabalho SIS 1993 -->
   <main class="desktop">
 
-    <!-- Seção 2: Galeria -->
+    <!-- Galeria: trailer e fotos da versão que está no ar -->
     <section class="sis-janela win-full" id="galeria" aria-labelledby="tit-galeria">
       <div class="sis-dentro">
-        <header class="sis-titulo">
-          <span class="sis-fechar" aria-hidden="true"></span>
-          <h2 id="tit-galeria" data-i18n="sec_gallery">Galeria</h2>
-          <button type="button" class="sis-mini" id="btn-lightbox" aria-label="Ampliar" data-status-key="st_zoom"></button>
-        </header>
-        <div class="sis-corpo">
-          <div class="gallery-layout">
-            <div class="gallery-stage">
-              <img id="gallery-main-img" src="assets/prints/parque.png" alt="">
-              <div class="gallery-caption-bar">
-                <b id="gallery-main-title"></b>
-                <div class="gallery-nav-btns">
-                  <button type="button" class="sis-botao" id="gal-prev" aria-label="Anterior"><span>&lt;</span></button>
-                  <button type="button" class="sis-botao" id="gal-next" aria-label="Próxima"><span>&gt;</span></button>
-                  <button type="button" class="sis-botao" id="gal-expand"><span data-i18n="gal_expand">Ampliar</span></button>
-                </div>
+        <header class="sis-titulo"><h2 id="tit-galeria" data-i18n="sec_gallery">Veja o parque funcionando</h2></header>
+        <div class="sis-corpo gallery-layout">
+          <div class="gallery-stage">
+            <div class="gallery-trailer" id="gallery-trailer">
+              <video id="gallery-video" controls playsinline preload="none" width="960" height="540" poster="assets/galeria/trailer-pt.webp"><source src="assets/galeria/trailer.mp4" type="video/mp4"></video>
+              <button type="button" class="sis-botao sis-padrao gallery-play" id="gallery-play"><img src="assets/barra/vel1.png" width="21" height="30" alt=""><span data-i18n="gal_play">Assistir</span></button>
+            </div>
+            <button type="button" class="gallery-photo" id="gallery-photo" aria-label="Ampliar a foto" data-i18n-aria="gal_expand" hidden><img id="gallery-main-img" width="1920" height="1080" alt=""></button>
+            <div class="gallery-caption-bar">
+              <p id="gallery-main-title" aria-live="polite"></p>
+              <div class="gallery-nav-btns">
+                <button type="button" class="sis-botao" id="gal-prev" aria-label="Foto anterior" data-i18n-aria="gal_prev"><span>&lt;</span></button>
+                <button type="button" class="sis-botao" id="gal-next" aria-label="Próxima foto" data-i18n-aria="gal_next"><span>&gt;</span></button>
               </div>
             </div>
-            <ul class="sis-lista gallery-list" id="gallery-list" role="listbox" aria-label="Capturas"></ul>
           </div>
+          <ul class="sis-lista gallery-list" id="gallery-list" aria-label="Trailer e fotos" data-i18n-aria="gal_list"></ul>
         </div>
       </div>
     </section>
 
-    <!-- Seção 3: O Parque (4 janelas diretas, sem textão) -->
+    <!-- O que você faz no parque -->
     <div id="o-parque" class="grid-2">
-      <article class="sis-janela" aria-labelledby="tit-p1">
+      <article class="sis-janela pilar" aria-labelledby="tit-p1">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-p1" data-i18n="p1_title">Construa do seu jeito</h2></header>
-          <div class="sis-corpo">
-            <div class="pillar-row">
-              <div class="pillar-thumbs">
-                <div class="pillar-thumb"><img src="assets/parque/cerca.png" alt=""></div>
-                <div class="pillar-thumb"><img src="assets/parque/mirante.png" alt=""></div>
-              </div>
-              <p data-i18n="p1_desc">Cercados de madeira, aço ou concreto, tanques aquáticos, mirantes, 4 atrações e decoração direto sobre a calçada.</p>
-            </div>
-          </div>
+          <header class="sis-titulo"><h2 id="tit-p1" data-i18n="p1_title">Construa do seu jeito</h2></header>
+          <div class="pilar-foto" style="--foto:url(assets/parque/construa.webp)"></div>
+          <p class="sis-corpo" data-i18n="p1_desc">Erga cercas de madeira, aço ou concreto, monte um tanque e puxe a calçada até o mirante. Quando o terreno acabar, derrube a mata e continue.</p>
         </div>
       </article>
 
-      <article class="sis-janela" aria-labelledby="tit-p2">
+      <article class="sis-janela pilar" aria-labelledby="tit-p2">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-p2" data-i18n="p2_title">Cuide dos bichos (e do caixa)</h2></header>
-          <div class="sis-corpo">
-            <div class="pillar-row">
-              <div class="pillar-thumbs">
-                <div class="pillar-thumb"><img src="assets/dinos/b_tri.png" alt=""></div>
-                <div class="pillar-thumb"><img src="assets/dinos/b_mosa.png" alt=""></div>
-              </div>
-              <p data-i18n="p2_desc">Cada espécie chega numa caixa FRÁGIL e tem dieta, espaço e humor próprios. Dinossauro entediado testa a cerca.</p>
-            </div>
-          </div>
+          <header class="sis-titulo"><h2 id="tit-p2" data-i18n="p2_title">Cuide dos bichos</h2></header>
+          <div class="pilar-foto" style="--foto:url(assets/parque/cuide.webp)"></div>
+          <p class="sis-corpo" data-i18n="p2_desc">Cada espécie chega numa caixa e pede a cerca, o espaço e a companhia certos. Dinossauro inquieto testa a cerca.</p>
         </div>
       </article>
 
-      <article class="sis-janela" aria-labelledby="tit-p3">
+      <article class="sis-janela pilar" aria-labelledby="tit-p3">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-p3" data-i18n="p3_title">Visitante feliz gasta mais</h2></header>
-          <div class="sis-corpo">
-            <div class="pillar-row">
-              <div class="pillar-thumbs">
-                <div class="pillar-thumb"><img src="assets/parque/sorvete.png" alt=""></div>
-                <div class="pillar-thumb"><img src="assets/parque/baloes.png" alt=""></div>
-              </div>
-              <p data-i18n="p3_desc">Venda ingressos, sorvete e balões, ilumine as noites e acerte a fila. Quem sai correndo vira manchete no jornal diário.</p>
-            </div>
-          </div>
+          <header class="sis-titulo"><h2 id="tit-p3" data-i18n="p3_title">Receba o público</h2></header>
+          <div class="pilar-foto" style="--foto:url(assets/parque/receba.webp)"></div>
+          <p class="sis-corpo" data-i18n="p3_desc">Venda ingresso, sorvete e balão, acenda os postes e esvazie as lixeiras. Quem gosta estica o polegar. Quem não gosta também.</p>
         </div>
       </article>
 
-      <article class="sis-janela" aria-labelledby="tit-p4">
+      <article class="sis-janela pilar" aria-labelledby="tit-p4">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-p4" data-i18n="p4_title">Crises, equipe e papelada</h2></header>
-          <div class="sis-corpo">
-            <div class="pillar-row">
-              <div class="pillar-thumbs">
-                <div class="pillar-thumb"><img src="assets/parque/poste.png" alt=""></div>
-                <div class="pillar-thumb"><img src="assets/parque/amonite.png" alt=""></div>
-              </div>
-              <p data-i18n="p4_desc">Fugas, apagões e portões abertos pela TI. Contrate equipe do nível 1 ao 7 e decida: registrar o acidente ou arquivar na gaveta.</p>
-            </div>
-          </div>
+          <header class="sis-titulo"><h2 id="tit-p4" data-i18n="p4_title">Explique o que aconteceu</h2></header>
+          <div class="pilar-foto" style="--foto:url(assets/parque/explique.webp)"></div>
+          <p class="sis-corpo" data-i18n="p4_desc">A cerca cai, o temporal derruba a luz e o repórter aparece na hora errada. Registre o acidente ou guarde na gaveta. O Hélio prefere a gaveta.</p>
         </div>
       </article>
     </div>
 
-    <!-- Seção 4: Catálogo Interativo de Espécies -->
+    <!-- Catálogo -->
     <section class="sis-janela win-full" id="catalogo" aria-labelledby="tit-catalogo">
       <div class="sis-dentro">
-        <header class="sis-titulo">
-          <span class="sis-fechar" aria-hidden="true"></span>
-          <h2 id="tit-catalogo" data-i18n="sec_catalog">Catálogo de espécies</h2>
-        </header>
+        <header class="sis-titulo"><h2 id="tit-catalogo" data-i18n="sec_catalog">Escolha quem vai morar aqui</h2></header>
         <div class="sis-corpo">
-          <div class="catalog-tabs" role="tablist">
-            <button type="button" class="sis-botao" role="tab" data-cat="herb" aria-pressed="true"><span data-i18n="cat_herb">Herbívoros (7)</span></button>
-            <button type="button" class="sis-botao" role="tab" data-cat="carn" aria-pressed="false"><span data-i18n="cat_carn">Carnívoros (3)</span></button>
-            <button type="button" class="sis-botao" role="tab" data-cat="aqua" aria-pressed="false"><span data-i18n="cat_aqua">Aquáticos (3)</span></button>
+          <div class="catalog-tabs" role="group" aria-label="Grupos do catálogo" data-i18n-aria="cat_groups">
+            <button type="button" class="sis-botao" data-cat="herb" aria-pressed="true"><span data-i18n="cat_herb">Herbívoros</span></button>
+            <button type="button" class="sis-botao" data-cat="carn" aria-pressed="false"><span data-i18n="cat_carn">Carnívoros</span></button>
+            <button type="button" class="sis-botao" data-cat="aqua" aria-pressed="false"><span data-i18n="cat_aqua">Aquáticos</span></button>
           </div>
 
           <div class="catalog-grid-wrap">
-            <div class="dino-grid" id="dino-grid" role="list"></div>
+            <div class="dino-grid" id="dino-grid"></div>
 
-            <aside class="dino-sheet" aria-live="polite">
+            <div class="dino-sheet" aria-live="polite">
               <div class="dino-sheet-top">
-                <div class="dino-sheet-portrait"><img id="ds-img" src="assets/dinos/b_tri.png" alt=""></div>
+                <div class="dino-sheet-portrait"><img id="ds-img" src="assets/dinos/b_tri.png" width="138" height="116" alt=""></div>
                 <div>
-                  <b id="ds-name">Tricerátopo</b>
-                  <div id="ds-group" style="color:var(--relevo-escuro)">Herbívoro</div>
+                  <h3 id="ds-name">Tricerátopo</h3>
+                  <p id="ds-group">Herbívoro</p>
                 </div>
               </div>
-
-              <div class="dino-sheet-about" id="ds-about"></div>
-
-              <ul class="sis-wire-list">
-                <li><span data-i18n="ds_fence">Cerca</span><span class="wire-row-val" id="ds-fence"></span></li>
-                <li><span data-i18n="ds_area">Espaço</span><span class="wire-row-val" id="ds-area"></span></li>
-                <li><span data-i18n="ds_appeal">Atrai</span><span class="sis-gomos" id="ds-appeal"></span></li>
-              </ul>
-
-              <div class="dino-sheet-foot">
-                <span class="sis-preco sis-bom" id="ds-price">$ 600</span>
-                <a class="sis-botao sis-padrao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><span data-i18n="cta_play">Jogar agora</span></a>
-              </div>
-            </aside>
+              <p class="dino-sheet-about" id="ds-about"></p>
+              <dl class="ficha">
+                <div><dt data-i18n="ds_fence" id="ds-fence-rotulo">Pede cerca de</dt><dd id="ds-fence"></dd></div>
+                <div><dt data-i18n="ds_side">Precisa de lado mínimo</dt><dd id="ds-side"></dd></div>
+                <div><dt data-i18n="ds_area">Ocupa</dt><dd id="ds-area"></dd></div>
+                <div><dt data-i18n="ds_appeal">Atrai público</dt><dd><span class="sis-gomos" id="ds-appeal" role="img"></span></dd></div>
+              </dl>
+              <span class="sis-preco sis-bom" id="ds-price">$ 600</span>
+            </div>
           </div>
 
           <div class="ptero-note">
-            <span class="sis-pino sis-atencao" style="margin-bottom:0;flex:none"><img src="assets/pinos/olho.png" width="22" height="22" alt=""></span>
-            <p data-i18n="ptero_note">14ª espécie fora do catálogo: o pterossauro não consta no inventário, rouba sorvete e às vezes carrega um visitante.</p>
+            <span class="sis-pino sis-atencao"><img src="assets/pinos/olho.png" width="22" height="22" alt=""></span>
+            <p data-i18n="ptero_note">O pterossauro não consta no catálogo. Ele rouba sorvete e às vezes leva um visitante. Ninguém aqui sabe de onde ele veio.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Seção 5: Na Demo + Últimas Versões -->
+    <!-- Demo e versões -->
     <div id="novidades" class="grid-2">
       <section class="sis-janela" aria-labelledby="tit-demo">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-demo" data-i18n="sec_demo">Na demo gratuita (v0.4.5)</h2></header>
-          <div class="sis-corpo">
-            <div class="meta-list" id="demo-checklist"></div>
+          <header class="sis-titulo"><h2 id="tit-demo" data-i18n="sec_demo">Jogue a demo de graça</h2></header>
+          <div class="sis-corpo coluna">
+            <ul class="meta-list">
+              <li class="sis-meta feita" data-i18n="demo_1">Termine 8 níveis de campanha e siga no modo livre.</li>
+              <li class="sis-meta feita" data-i18n="demo_2">Compre 13 espécies, da terra e da água.</li>
+              <li class="sis-meta feita" data-i18n="demo_3">Leve o público de carrinho, balão, teleférico e bolha.</li>
+              <li class="sis-meta feita" data-i18n="demo_4">Segure 7 crises, da fuga ao portão que abre sozinho.</li>
+              <li class="sis-meta feita" data-i18n="demo_5">Contrate gente do nível 1 ao 7 e veja o que muda no serviço.</li>
+            </ul>
             <div class="btn-row">
-              <a class="sis-botao sis-padrao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><span data-i18n="cta_play">Jogar agora</span></a>
-              <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><img src="assets/barra/metas.png" width="22" height="22" alt=""><span data-i18n="cta_roadmap">Roadmap no Trello</span></a>
+              <a class="sis-botao sis-padrao" href="jogar/" target="_blank" rel="noopener"><img src="assets/barra/vel1.png" width="17" height="24" alt=""><span data-i18n="cta_play">Jogar agora</span></a>
+              <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><span data-i18n="cta_roadmap">Ver o que vem por aí</span></a>
             </div>
           </div>
         </div>
@@ -372,126 +337,113 @@
 
       <section class="sis-janela" aria-labelledby="tit-devlog">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-devlog" data-i18n="sec_devlog">Últimas versões</h2></header>
-          <div class="sis-corpo">
+          <header class="sis-titulo"><h2 id="tit-devlog" data-i18n="sec_devlog">Veja o que mudou</h2></header>
+          <div class="sis-corpo coluna">
             <div class="devlog-entries" id="devlog-entries"></div>
-            <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener"><img src="assets/barra/aberta.png" width="22" height="22" alt=""><span data-i18n="cta_all_devlog">Devlog completo</span></a>
+            <div class="btn-row"><a class="sis-botao" href="devlog/" target="_blank" rel="noopener"><img src="assets/barra/info.png" width="24" height="24" alt=""><span data-i18n="cta_all_devlog">Ler o devlog inteiro</span></a></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Seção 6: Apoie + Redes -->
-    <div id="apoiar" class="grid-2">
+    <!-- Apoio e redes -->
+    <div id="apoiar" class="grid-2 grid-apoio">
       <section class="sis-janela" aria-labelledby="tit-apoiar">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-apoiar" data-i18n="sec_support">Apoie o parque</h2></header>
-          <div class="sis-corpo">
+          <header class="sis-titulo"><h2 id="tit-apoiar" data-i18n="sec_support">Compre um sorvete pro Hélio</h2></header>
+          <div class="sis-corpo coluna">
             <a class="kofi-banner-link" href="https://ko-fi.com/perfeitamenteseguro" target="_blank" rel="noopener" data-status-key="st_kofi">
-              <img id="kofi-banner-img" src="assets/marca/kofi-pt.gif" alt="Compre um sorvete pro Hélio — Apoiar no Ko-fi">
+              <picture>
+                <source id="kofi-parado" media="(prefers-reduced-motion: reduce)" srcset="assets/marca/kofi-pt-parado.webp">
+                <img id="kofi-banner-img" src="assets/marca/kofi-pt.webp" width="960" height="410" loading="lazy" alt="Compre um sorvete pro Hélio no Ko-fi">
+              </picture>
             </a>
+            <p data-i18n="support_desc">A demo é de graça. Se você se divertiu, pague um sorvete e ajude o jogo completo a sair.</p>
           </div>
         </div>
       </section>
 
       <section class="sis-janela" aria-labelledby="tit-redes">
         <div class="sis-dentro">
-          <header class="sis-titulo"><span class="sis-fechar" aria-hidden="true"></span><h2 id="tit-redes" data-i18n="sec_follow">Acompanhe</h2></header>
-          <div class="sis-corpo">
-            <div class="social-links">
-              <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><img src="assets/barra/parque.png" width="22" height="22" alt=""><span data-i18n="link_web">Jogar no site</span></a>
-              <a class="sis-botao" id="link-itch-social" href="https://aragxmi.itch.io/perfeitamente-seguro" target="_blank" rel="noopener"><img src="assets/barra/pasta.png" width="22" height="22" alt=""><span>itch.io</span></a>
-              <a class="sis-botao" href="https://www.youtube.com/@perfeitamenteseguro" target="_blank" rel="noopener"><img src="assets/barra/olhar.png" width="22" height="22" alt=""><span>YouTube</span></a>
-              <a class="sis-botao" href="https://www.tiktok.com/@perfeitamenteseguro" target="_blank" rel="noopener"><img src="assets/barra/vel2.png" width="22" height="22" alt=""><span>TikTok</span></a>
-              <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><img src="assets/barra/metas.png" width="22" height="22" alt=""><span>Trello</span></a>
-              <a class="sis-botao" href="https://perfectlysafe.madebyfelipe.com.br/devlog/" target="_blank" rel="noopener"><img src="assets/barra/info.png" width="22" height="22" alt=""><span>Devlog</span></a>
-            </div>
+          <header class="sis-titulo"><h2 id="tit-redes" data-i18n="sec_follow">Acompanhe o parque</h2></header>
+          <div class="sis-corpo social-links">
+            <a class="sis-botao" href="https://www.youtube.com/@perfeitamenteseguro" target="_blank" rel="noopener"><span data-i18n="go_youtube">Veja os vídeos no YouTube</span></a>
+            <a class="sis-botao" href="https://www.tiktok.com/@perfeitamenteseguro" target="_blank" rel="noopener"><span data-i18n="go_tiktok">Siga no TikTok</span></a>
+            <a class="sis-botao" data-link="itch" href="https://aragxmi.itch.io/perfeitamente-seguro" target="_blank" rel="noopener"><span data-i18n="go_itch">Baixe no itch.io</span></a>
+            <a class="sis-botao" href="https://trello.com/b/GduNB2rJ/perfeitamente-seguro-perfectly-safe-roadmap" target="_blank" rel="noopener"><span data-i18n="go_trello">Veja o que vem por aí no Trello</span></a>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Rodapé Made by Felipe -->
-    <footer class="sis-janela win-full footer-win" aria-label="Créditos">
+    <footer class="sis-janela win-full footer-win">
       <div class="sis-dentro">
         <div class="sis-corpo">
           <a class="felipe-brand" href="https://madebyfelipe.com.br" target="_blank" rel="noopener">
             <span class="felipe-placa" aria-hidden="true"></span>
-            <span>
-              <span class="felipe-wordmark">Made by Felipe</span>
-              <span style="display:block" data-i18n="footer_sub">Perfeitamente Seguro · SIS 1993</span>
-            </span>
+            <span class="felipe-wordmark">Made by Felipe</span>
           </a>
+          <p class="footer-creditos" data-i18n="footer_music">O trailer toca “Into The Wilds” e “Simulacra”, de Scott Buckley (CC BY 4.0).</p>
           <div class="btn-row">
-            <button type="button" class="sis-botao" id="btn-footer-about"><span data-i18n="footer_about">Sobre</span></button>
-            <a class="sis-botao" href="#topo"><span data-i18n="footer_top">Topo</span></a>
+            <button type="button" class="sis-botao" data-go="about"><span data-i18n="footer_about">Sobre o jogo</span></button>
+            <a class="sis-botao" href="#topo"><span data-i18n="footer_top">Voltar ao topo</span></a>
           </div>
         </div>
       </div>
     </footer>
   </main>
 
-  <!-- Linha de Estado Fixa -->
-  <div class="statusbar" aria-live="polite">
+  <!-- Linha de estado: explica o que está debaixo do mouse. No toque ela some. -->
+  <div class="statusbar" aria-hidden="true">
     <div class="sis-estado">
       <div class="sis-fundo" id="status-msg"></div>
-      <div class="sis-fundo status-clock">SIS 1993 · v0.4.5</div>
+      <div class="sis-fundo status-clock">SIS 1993, <span data-i18n="versao">versão</span> <span data-versao></span></div>
     </div>
   </div>
 
-  <!-- Modal Sobre -->
-  <div class="sis-modal-backdrop" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="modal-about-title">
+  <dialog class="modal" id="modal-about" aria-labelledby="modal-about-title">
     <section class="sis-janela">
       <div class="sis-dentro">
         <header class="sis-titulo">
-          <button type="button" class="sis-fechar" data-close-modal="modal-about" aria-label="Fechar"></button>
-          <h2 id="modal-about-title" data-i18n="about_title">Sobre o Perfeitamente Seguro</h2>
+          <button type="button" class="sis-fechar" data-close-modal aria-label="Fechar" data-i18n-aria="btn_close"></button>
+          <h2 id="modal-about-title" data-i18n="menu_about">Sobre o jogo</h2>
         </header>
-        <div class="sis-corpo">
-          <div class="about-body">
-            <button type="button" class="logo-trigger" id="about-logo-trigger" data-status-key="st_logo">
-              <span class="logo-sprite" id="about-logo-sprite" role="img" aria-label="Logo"></span>
-            </button>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <b data-i18n="about_name">Perfeitamente Seguro — v0.4.5</b>
-              <p data-i18n="about_text">Tycoon de parque de dinossauros feito em Godot por Felipe Silva (Made by Felipe). Interface SIS 1993, 14 espécies e dois idiomas.</p>
-              <div class="btn-row">
-                <a class="sis-botao sis-padrao" href="https://perfectlysafe.madebyfelipe.com.br/" target="_blank" rel="noopener"><span data-i18n="cta_play">Jogar agora</span></a>
-                <button type="button" class="sis-botao" data-close-modal="modal-about"><span>OK</span></button>
-              </div>
-            </div>
+        <div class="sis-corpo about-body">
+          <span class="logo-sprite" role="img" aria-label="Perfeitamente Seguro" data-i18n-aria="game_name"></span>
+          <div class="coluna">
+            <p><b><span data-i18n="game_name">Perfeitamente Seguro</span> <span data-versao></span></b></p>
+            <p data-i18n="about_text">O Felipe Silva faz este jogo no Godot. A interface imita um computador de 1993, ano em que o parque parou de trocar os computadores.</p>
+            <p data-i18n="about_demo">A demo ainda está em fase inicial. Se algo quebrar, provavelmente foi a cerca.</p>
+            <div class="btn-row"><button type="button" class="sis-botao sis-padrao" data-close-modal><span>OK</span></button></div>
           </div>
         </div>
       </div>
     </section>
-  </div>
+  </dialog>
 
-  <!-- Modal Lightbox -->
-  <div class="sis-modal-backdrop" id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <dialog class="modal modal-foto" id="modal-foto" aria-labelledby="lightbox-title">
     <section class="sis-janela">
       <div class="sis-dentro">
         <header class="sis-titulo">
-          <button type="button" class="sis-fechar" data-close-modal="modal-lightbox" aria-label="Fechar"></button>
-          <h2 id="lightbox-title">Galeria</h2>
+          <button type="button" class="sis-fechar" data-close-modal aria-label="Fechar" data-i18n-aria="btn_close"></button>
+          <h2 id="lightbox-title"></h2>
         </header>
-        <div class="sis-corpo" style="display:flex;flex-direction:column;gap:12px">
-          <img class="lightbox-img" id="lightbox-img" src="assets/prints/parque.png" alt="Captura do jogo">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <span id="lightbox-desc"></span>
-            <div class="btn-row">
-              <button type="button" class="sis-botao" id="lb-prev"><span>&lt;</span></button>
-              <button type="button" class="sis-botao" id="lb-next"><span>&gt;</span></button>
-              <button type="button" class="sis-botao sis-padrao" data-close-modal="modal-lightbox"><span data-i18n="btn_close">Fechar</span></button>
-            </div>
+        <div class="sis-corpo coluna">
+          <img class="lightbox-img" id="lightbox-img" width="1920" height="1080" alt="">
+          <div class="btn-row">
+            <button type="button" class="sis-botao" id="lb-prev" aria-label="Foto anterior" data-i18n-aria="gal_prev"><span>&lt;</span></button>
+            <button type="button" class="sis-botao" id="lb-next" aria-label="Próxima foto" data-i18n-aria="gal_next"><span>&gt;</span></button>
+            <button type="button" class="sis-botao sis-padrao" data-close-modal><span data-i18n="btn_close">Fechar</span></button>
           </div>
         </div>
       </div>
     </section>
-  </div>
+  </dialog>
 
   <div class="crt-overlay" aria-hidden="true"></div>
 
-  <script src="sis/bundle.js"></script>
-  <script src="app.js"></script>
+  <script src="sis/bundle.js" defer></script>
+  <script src="textos.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
