@@ -3,7 +3,7 @@
 window.TEXTOS = (function () {
   "use strict";
 
-  const VERSAO = "0.4.8";
+  const VERSAO = "0.4.9";
 
   const LINKS = {
     play: "jogar/",
@@ -231,9 +231,9 @@ window.TEXTOS = (function () {
   const CERCAS = { pt: ["", "Madeira", "Aço", "Concreto", "Tanque"], en: ["", "Wood", "Steel", "Concrete", "Tank"] };
 
   const DEVLOG = [
+    { versao: "0.4.9", pt: ["27 de dezembro", "O jogo ficou bem mais leve, a câmera chega no bicho sem travar e você escolhe quanta gente aparece na tela."], en: ["December 27", "The game runs much lighter, the camera reaches the animal without freezing, and you choose how many people show on screen."] },
     { versao: "0.4.8", pt: ["27 de dezembro", "Desenhe o cercado no formato que quiser, plante de graça lá dentro e chegue com a câmera bem perto do bicho."], en: ["December 27", "Draw the enclosure in any shape you like, plant inside it for free and bring the camera right up to the animal."] },
-    { versao: "0.4.7", pt: ["26 de dezembro", "Os bichos reparam uns nos outros. Quem caça ataca, a presa foge ou revida, e quem come folha faz amigos."], en: ["December 26", "Animals notice each other now. Hunters attack, prey runs or fights back, and plant eaters make friends."] },
-    { versao: "0.4.6", pt: ["26 de dezembro", "Todo mundo no parque ganhou um corpo novo, e o polegar agora sai do braço."], en: ["December 26", "Everyone in the park got a new body, and the thumb now grows out of the arm."] }
+    { versao: "0.4.7", pt: ["26 de dezembro", "Os bichos reparam uns nos outros. Quem caça ataca, a presa foge ou revida, e quem come folha faz amigos."], en: ["December 26", "Animals notice each other now. Hunters attack, prey runs or fights back, and plant eaters make friends."] }
   ];
 
   return { VERSAO, LINKS, SABORES, PT, EN, FALAS, FALAS_DE, GALERIA, ESPECIES, CERCAS, DEVLOG };
