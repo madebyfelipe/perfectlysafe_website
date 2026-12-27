@@ -3,7 +3,7 @@
 window.TEXTOS = (function () {
   "use strict";
 
-  const VERSAO = "0.4.6";
+  const VERSAO = "0.4.7";
 
   const LINKS = {
     play: "jogar/",
@@ -200,6 +200,7 @@ window.TEXTOS = (function () {
   /* A primeira é o trailer. As fotos têm versão em português (-pt) e em inglês (-en). */
   const GALERIA = [
     { id: "trailer", video: true, pt: "Assista ao trailer", en: "Watch the trailer (in Portuguese)" },
+    { id: "briga", pt: "Separe os dois antes que alguém caia", en: "Split them up before somebody falls" },
     { id: "parque", pt: "Abra os portões e veja a fila crescer", en: "Open the gates and watch the line grow" },
     { id: "fuga", pt: "Leve o tiranossauro de volta com iscas", en: "Lead the tyrannosaur back with bait" },
     { id: "tanque", pt: "Espere o mosassauro pular", en: "Wait for the mosasaur to jump" },
@@ -229,9 +230,9 @@ window.TEXTOS = (function () {
   const CERCAS = { pt: ["", "Madeira", "Aço", "Concreto", "Tanque"], en: ["", "Wood", "Steel", "Concrete", "Tank"] };
 
   const DEVLOG = [
+    { versao: "0.4.7", pt: ["26 de dezembro", "Os bichos reparam uns nos outros. Quem caça ataca, a presa foge ou revida, e quem come folha faz amigos."], en: ["December 26", "Animals notice each other now. Hunters attack, prey runs or fights back, and plant eaters make friends."] },
     { versao: "0.4.6", pt: ["26 de dezembro", "Todo mundo no parque ganhou um corpo novo, e o polegar agora sai do braço."], en: ["December 26", "Everyone in the park got a new body, and the thumb now grows out of the arm."] },
-    { versao: "0.4.4", pt: ["26 de dezembro", "Cada funcionário tem um nível, e o nível muda o serviço. Regina e Dylan trabalham melhor que todos."], en: ["December 26", "Every employee has a level, and the level changes the work. Regina and Dylan outwork everyone."] },
-    { versao: "0.4.2", pt: ["26 de dezembro", "Escolha o idioma pela bandeira e ponha banco, lixeira e poste em cima da calçada."], en: ["December 26", "Pick your language by its flag and put benches, bins and lamps right on the path."] }
+    { versao: "0.4.4", pt: ["26 de dezembro", "Cada funcionário tem um nível, e o nível muda o serviço. Regina e Dylan trabalham melhor que todos."], en: ["December 26", "Every employee has a level, and the level changes the work. Regina and Dylan outwork everyone."] }
   ];
 
   return { VERSAO, LINKS, SABORES, PT, EN, FALAS, FALAS_DE, GALERIA, ESPECIES, CERCAS, DEVLOG };
